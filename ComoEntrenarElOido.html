@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cómo entrenar tu oído en español</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka (Títulos) y Quicksand (Cuerpo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome para iconos limpios -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            flamingo: '#FF79AC',
+            lightpink: '#FFB3D1',
+            softpink: '#FFEBF2',
+            eerie: '#121118',
+          },
+          fontFamily: {
+            heading: ['Fredoka', 'sans-serif'],
+            body: ['Quicksand', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #FFFFFF;
+      color: #121118;
+      font-family: 'Quicksand', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Transiciones suaves de diapositivas */
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(32px) scale(0.99);
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0) scale(1);
+      z-index: 10;
+    }
+
+    .slide.prev {
+      opacity: 0;
+      transform: translateX(-32px) scale(0.99);
+    }
+
+    /* Contenedor responsivo de video 16:9 */
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      height: 0;
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 3px solid #FFB3D1;
+      box-shadow: 0 12px 30px -8px rgba(18, 17, 24, 0.14);
+      background: #121118;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Scrollbar sutil en caso de pantallas muy pequeñas */
+    .slide::-webkit-scrollbar {
+      width: 6px;
+    }
+    .slide::-webkit-scrollbar-thumb {
+      background: #FFB3D1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="select-none sm:select-auto">
+
+  <!-- Barra de progreso superior -->
+  <div class="fixed top-0 left-0 w-full h-1.5 bg-softpink z-50">
+    <div id="progressBar" class="h-full bg-flamingo transition-all duration-300 ease-out" style="width: 14.28%;"></div>
+  </div>
+
+  <!-- Escenario Principal de Diapositivas -->
+  <main id="deck" class="relative w-full h-screen overflow-hidden">
+
+    <!-- ==================== SLIDE 1: PORTADA ==================== -->
+    <section class="slide active bg-eerie text-white px-6 sm:px-14 lg:px-24 py-10" data-slide="1">
+      <div class="max-w-5xl mx-auto w-full flex flex-col justify-center h-full">
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 self-start bg-flamingo/15 border border-flamingo/40 text-flamingo px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wider uppercase mb-6">
+          <i class="fa-solid fa-headphones-simple"></i>
+          <span>APRENDIENDO A ESCUCHAR</span>
+        </div>
+
+        <!-- Título Principal -->
+        <h1 class="font-heading text-4xl sm:text-6xl lg:text-7xl font-bold text-white leading-tight tracking-tight max-w-4xl">
+          Cómo entrenar tu <span class="text-flamingo">oído</span> en español
+        </h1>
+
+        <!-- Subtítulo -->
+        <p class="mt-5 text-lg sm:text-2xl text-lightpink font-medium max-w-2xl leading-relaxed">
+          De entender palabra por palabra a captar el español real a ritmo natural
+        </p>
+
+        <!-- Separador y Pie de Portada -->
+        <div class="mt-10 pt-6 border-t border-white/15 flex flex-wrap items-center justify-between gap-4 max-w-3xl">
+          <div class="flex items-center gap-3">
+            <span class="w-3 h-3 rounded-full bg-flamingo inline-block"></span>
+            <span class="text-base sm:text-lg font-semibold text-white/90">
+              ¿Estás listo para <strong class="text-flamingo">aprender a escuchar</strong>?
+            </span>
+          </div>
+          <span class="text-xs sm:text-sm text-white/60 font-medium">
+            Usa las flechas <kbd class="px-2 py-0.5 bg-white/10 rounded text-white">←</kbd> <kbd class="px-2 py-0.5 bg-white/10 rounded text-white">→</kbd> o los botones inferiores
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: DIAGNÓSTICO ==================== -->
+    <section class="slide bg-white text-eerie px-6 sm:px-14 lg:px-24 py-10" data-slide="2">
+      <div class="max-w-6xl mx-auto w-full flex flex-col justify-center">
+        <div class="mb-2">
+          <span class="text-xs sm:text-sm font-bold uppercase tracking-widest text-flamingo">01 • Diagnóstico</span>
+        </div>
+        <h2 class="font-heading text-3xl sm:text-5xl font-bold text-eerie leading-tight">
+          ¿Por qué sientes que  <span class="text-flamingo">no entiendes</span>?
+        </h2>
+        <p class="mt-3 text-base sm:text-xl text-eerie/80 font-medium max-w-3xl leading-relaxed">
+          Cuando ya sabes leer y escribir bien, tu cerebro busca espacios entre palabras. Pero en el español hablado, las palabras se conectan como música.
+        </p>
+
+        <!-- 3 Tarjetas Visuales -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-7 mt-8">
+          <!-- Card 1 -->
+          <div class="bg-softpink/60 border-2 border-lightpink rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-lightpink text-eerie flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-file-lines"></i>
+              </div>
+              <h3 class="font-heading text-xl sm:text-2xl font-bold text-eerie mb-2">En el papel</h3>
+              <p class="text-eerie/85 text-base font-medium leading-relaxed">
+                Las palabras están separadas por espacios claros y fáciles de identificar.
+              </p>
+            </div>
+            <div class="mt-5 bg-white border border-lightpink rounded-xl px-4 py-3 font-bold text-eerie text-center text-base sm:text-lg">
+              «¿Qué vas a hacer hoy?»
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="bg-softpink/60 border-2 border-lightpink rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-flamingo text-white flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-wave-square"></i>
+              </div>
+              <h3 class="font-heading text-xl sm:text-2xl font-bold text-eerie mb-2">En el oído</h3>
+              <p class="text-eerie/85 text-base font-medium leading-relaxed">
+                Los sonidos se unen sin pausas formando una sola cadena melódica.
+              </p>
+            </div>
+            <div class="mt-5 bg-white border border-flamingo rounded-xl px-4 py-3 font-bold text-flamingo text-center text-base sm:text-lg">
+              «¿Qué vasacer hoy?»
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="bg-eerie text-white border-2 border-eerie rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-md">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-flamingo text-eerie flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-bolt"></i>
+              </div>
+              <h3 class="font-heading text-xl sm:text-2xl font-bold text-flamingo mb-2">Tu ventaja</h3>
+              <p class="text-white/90 text-base font-medium leading-relaxed">
+                Ya tienes el vocabulario y la gramática; solo falta entrenar el oído para reconocer las uniones.
+              </p>
+            </div>
+            <div class="mt-5 bg-white/10 rounded-xl px-4 py-3 font-semibold text-lightpink text-center text-sm sm:text-base">
+              ¡Tu oído se va a entrenar hoy!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: 4 FENÓMENOS DEL HABLA CONECTADA ==================== -->
+    <section class="slide bg-white text-eerie px-6 sm:px-14 lg:px-24 py-10" data-slide="3">
+      <div class="max-w-6xl mx-auto w-full flex flex-col justify-center">
+        <div class="mb-1">
+          <span class="text-xs sm:text-sm font-bold uppercase tracking-widest text-flamingo">02 • Habla Conectada</span>
+        </div>
+        <h2 class="font-heading text-3xl sm:text-5xl font-bold text-eerie mb-6">
+          4 fenómenos del español <span class="text-flamingo">conectado</span>
+        </h2>
+
+        <!-- Grid 2x2 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+          <!-- Fenómeno 1 -->
+          <div class="bg-softpink/50 border-2 border-lightpink rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-heading text-xl sm:text-2xl font-bold text-eerie">1. Sinalefa (Vocal + Vocal)</h3>
+                <span class="bg-flamingo text-white text-xs font-bold px-3 py-1 rounded-full">Fusión vocálica</span>
+              </div>
+              <p class="text-eerie/85 text-sm sm:text-base font-medium leading-relaxed">
+                Cuando una palabra termina en vocal y la siguiente empieza en vocal, se fusionan en una sola sílaba.
+              </p>
+            </div>
+            <div class="mt-4 bg-white rounded-xl px-4 py-2.5 border border-lightpink text-sm sm:text-base font-bold text-eerie">
+              Ej: <span class="text-eerie/70">«mi amigo»</span> → <span class="text-flamingo">«miamigo»</span> &nbsp;|&nbsp; <span class="text-eerie/70">«la hora»</span> → <span class="text-flamingo">«laora»</span>
+            </div>
+          </div>
+
+          <!-- Fenómeno 2 -->
+          <div class="bg-softpink/50 border-2 border-lightpink rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-heading text-xl sm:text-2xl font-bold text-eerie">2. Enlace (Consonante + Vocal)</h3>
+                <span class="bg-lightpink text-eerie text-xs font-bold px-3 py-1 rounded-full">Salto de sonido</span>
+              </div>
+              <p class="text-eerie/85 text-sm sm:text-base font-medium leading-relaxed">
+                La consonante final se pega a la vocal inicial de la siguiente palabra.
+              </p>
+            </div>
+            <div class="mt-4 bg-white rounded-xl px-4 py-2.5 border border-lightpink text-sm sm:text-base font-bold text-eerie">
+              Ej: <span class="text-eerie/70">«los ojos»</span> → <span class="text-flamingo">«lo-sojos»</span> &nbsp;|&nbsp; <span class="text-eerie/70">«el avión»</span> → <span class="text-flamingo">«e-lavión»</span>
+            </div>
+          </div>
+
+          <!-- Fenómeno 3 -->
+          <div class="bg-softpink/50 border-2 border-lightpink rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-heading text-xl sm:text-2xl font-bold text-eerie">3. Fusión de sonidos iguales</h3>
+                <span class="bg-lightpink text-eerie text-xs font-bold px-3 py-1 rounded-full">Doble letra</span>
+              </div>
+              <p class="text-eerie/85 text-sm sm:text-base font-medium leading-relaxed">
+                Dos letras iguales seguidas suenan como una sola más larga o suave.
+              </p>
+            </div>
+            <div class="mt-4 bg-white rounded-xl px-4 py-2.5 border border-lightpink text-sm sm:text-base font-bold text-eerie">
+              Ej: <span class="text-eerie/70">«las sillas»</span> → <span class="text-flamingo">«lasillas»</span> &nbsp;|&nbsp; <span class="text-eerie/70">«va a abrir»</span> → <span class="text-flamingo">«vabrir»</span>
+            </div>
+          </div>
+
+          <!-- Fenómeno 4 -->
+          <div class="bg-softpink/50 border-2 border-lightpink rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-heading text-xl sm:text-2xl font-bold text-eerie">4. Reducción cotidiana</h3>
+                <span class="bg-flamingo text-white text-xs font-bold px-3 py-1 rounded-full">Ritmo natural</span>
+              </div>
+              <p class="text-eerie/85 text-sm sm:text-base font-medium leading-relaxed">
+                En conversación relajada, algunas sílabas o consonantes intermedias se suavizan.
+              </p>
+            </div>
+            <div class="mt-4 bg-white rounded-xl px-4 py-2.5 border border-lightpink text-sm sm:text-base font-bold text-eerie">
+              Ej: <span class="text-eerie/70">«para»</span> → <span class="text-flamingo">«pa'»</span> &nbsp;|&nbsp; <span class="text-eerie/70">«cansado»</span> → <span class="text-flamingo">«cansao»</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: DEL PAPEL AL OÍDO (TABLA) ==================== -->
+    <section class="slide bg-white text-eerie px-6 sm:px-14 lg:px-24 py-10" data-slide="4">
+      <div class="max-w-5xl mx-auto w-full flex flex-col justify-center">
+        <div class="mb-1">
+          <span class="text-xs sm:text-sm font-bold uppercase tracking-widest text-flamingo">03 • Comparativa en Vivo</span>
+        </div>
+        <h2 class="font-heading text-3xl sm:text-5xl font-bold text-eerie">
+          Del papel al <span class="text-flamingo">oído</span>
+        </h2>
+        <p class="mt-2 text-base sm:text-xl text-eerie/80 font-medium mb-7">
+          Escucha cómo cambia la melodía sin cambiar el significado
+        </p>
+
+        <!-- Tabla Estilizada -->
+        <div class="overflow-hidden rounded-2xl border-2 border-lightpink shadow-sm bg-white">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-lightpink text-eerie font-heading text-lg sm:text-xl">
+                <th class="py-4 px-5 sm:px-7 font-bold">Lo que lees</th>
+                <th class="py-4 px-5 sm:px-7 font-bold">Lo que escuchas</th>
+                <th class="py-4 px-5 sm:px-7 font-bold">¿Qué pasó?</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-lightpink/70 text-base sm:text-lg font-medium">
+              <tr class="hover:bg-softpink/40 transition-colors">
+                <td class="py-4 px-5 sm:px-7 font-bold text-eerie">¿Qué estás haciendo?</td>
+                <td class="py-4 px-5 sm:px-7 font-bold text-flamingo">¿Quéstás haciendo?</td>
+                <td class="py-4 px-5 sm:px-7">
+                  <span class="inline-block bg-softpink text-eerie font-semibold px-3 py-1 rounded-full text-sm">
+                    Sinalefa (e + e)
+                  </span>
+                </td>
+              </tr>
+              <tr class="hover:bg-softpink/40 transition-colors">
+                <td class="py-4 px-5 sm:px-7 font-bold text-eerie">Vamos a comer algo</td>
+                <td class="py-4 px-5 sm:px-7 font-bold text-flamingo">Vamos a comeralgo</td>
+                <td class="py-4 px-5 sm:px-7">
+                  <span class="inline-block bg-softpink text-eerie font-semibold px-3 py-1 rounded-full text-sm">
+                    Enlace (r + a)
+                  </span>
+                </td>
+              </tr>
+              <tr class="hover:bg-softpink/40 transition-colors">
+                <td class="py-4 px-5 sm:px-7 font-bold text-eerie">No tengo ni idea</td>
+                <td class="py-4 px-5 sm:px-7 font-bold text-flamingo">No tengo nidea</td>
+                <td class="py-4 px-5 sm:px-7">
+                  <span class="inline-block bg-softpink text-eerie font-semibold px-3 py-1 rounded-full text-sm">
+                    Fusión (i + i)
+                  </span>
+                </td>
+              </tr>
+              <tr class="hover:bg-softpink/40 transition-colors">
+                <td class="py-4 px-5 sm:px-7 font-bold text-eerie">¿Para qué quieres eso?</td>
+                <td class="py-4 px-5 sm:px-7 font-bold text-flamingo">¿Pa' qué quiereseso?</td>
+                <td class="py-4 px-5 sm:px-7">
+                  <span class="inline-block bg-flamingo/15 text-eerie font-semibold px-3 py-1 rounded-full text-sm">
+                    Reducción + Enlace
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: ACENTOS REGIONALES ==================== -->
+    <section class="slide bg-white text-eerie px-6 sm:px-14 lg:px-24 py-10" data-slide="5">
+      <div class="max-w-6xl mx-auto w-full flex flex-col justify-center">
+        <div class="mb-1">
+          <span class="text-xs sm:text-sm font-bold uppercase tracking-widest text-flamingo">04 • Variaciones del Español</span>
+        </div>
+        <h2 class="font-heading text-3xl sm:text-5xl font-bold text-eerie">
+          Acentos: mismos sonidos, <span class="text-flamingo">distinto sabor</span>
+        </h2>
+        <p class="mt-2 text-base sm:text-xl text-eerie/80 font-medium mb-7">
+          Conocer estas variaciones evita que te sorprendas al escuchar distintos países
+        </p>
+
+        <!-- Dos Tarjetas Comparativas -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+          <!-- Card 1: Caribe -->
+          <div class="bg-softpink/60 border-2 border-lightpink rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-eerie/70">
+                  <i class="fa-solid fa-sun text-flamingo mr-1"></i> Caribe: Puerto Rico, Cuba y Rep. Dominicana
+                </span>
+                <span class="bg-flamingo text-white text-xs sm:text-sm font-bold px-3.5 py-1 rounded-full">
+                  Lambdacismo (R → L)
+                </span>
+              </div>
+              <h3 class="font-heading text-2xl sm:text-3xl font-bold text-eerie mb-3">
+                La «R» intermedia o final suena como «L»
+              </h3>
+              <p class="text-eerie/85 text-base sm:text-lg font-medium leading-relaxed">
+                La letra «R» en medio o al final de una sílaba o palabra suele pronunciarse como una «L» suave.
+              </p>
+            </div>
+
+            <div class="mt-6 bg-white rounded-2xl p-4 sm:p-5 border border-lightpink grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+              <div class="bg-softpink/50 rounded-xl p-2.5">
+                <span class="block text-xs text-eerie/70 font-semibold">puerta</span>
+                <span class="font-heading text-lg font-bold text-flamingo">→ «puelta»</span>
+              </div>
+              <div class="bg-softpink/50 rounded-xl p-2.5">
+                <span class="block text-xs text-eerie/70 font-semibold">amor</span>
+                <span class="font-heading text-lg font-bold text-flamingo">→ «amol»</span>
+              </div>
+              <div class="bg-softpink/50 rounded-xl p-2.5">
+                <span class="block text-xs text-eerie/70 font-semibold">verdad</span>
+                <span class="font-heading text-lg font-bold text-flamingo">→ «veldá»</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Río de la Plata -->
+          <div class="bg-softpink/60 border-2 border-lightpink rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-eerie/70">
+                  <i class="fa-solid fa-earth-americas text-flamingo mr-1"></i> Río de la Plata: Argentina y Uruguay
+                </span>
+                <span class="bg-eerie text-lightpink text-xs sm:text-sm font-bold px-3.5 py-1 rounded-full">
+                  Sheísmo (LL / Y → SH)
+                </span>
+              </div>
+              <h3 class="font-heading text-2xl sm:text-3xl font-bold text-eerie mb-3">
+                La «LL» y la «Y» suenan como «SH»
+              </h3>
+              <p class="text-eerie/85 text-base sm:text-lg font-medium leading-relaxed">
+                Las letras «LL» e «Y» suenan como la «SH» del inglés (como en <em>'shoe'</em>).
+              </p>
+            </div>
+
+            <div class="mt-6 bg-white rounded-2xl p-4 sm:p-5 border border-lightpink grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+              <div class="bg-softpink/50 rounded-xl p-2.5">
+                <span class="block text-xs text-eerie/70 font-semibold">calle</span>
+                <span class="font-heading text-lg font-bold text-flamingo">→ «cashe»</span>
+              </div>
+              <div class="bg-softpink/50 rounded-xl p-2.5">
+                <span class="block text-xs text-eerie/70 font-semibold">yo</span>
+                <span class="font-heading text-lg font-bold text-flamingo">→ «sho»</span>
+              </div>
+              <div class="bg-softpink/50 rounded-xl p-2.5">
+                <span class="block text-xs text-eerie/70 font-semibold">lluvia</span>
+                <span class="font-heading text-lg font-bold text-flamingo">→ «shuvia»</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: PRÁCTICA EN VIVO: MICRO-CLIP ==================== -->
+    <section class="slide bg-white text-eerie px-6 sm:px-14 lg:px-24 py-10" data-slide="6">
+      <div class="max-w-6xl mx-auto w-full flex flex-col justify-center">
+        <div class="mb-1">
+          <span class="text-xs sm:text-sm font-bold uppercase tracking-widest text-flamingo">05 • Entrenamiento Real</span>
+        </div>
+        <h2 class="font-heading text-3xl sm:text-5xl font-bold text-eerie mb-6">
+          Práctica en vivo: <span class="text-flamingo">micro-clip</span>
+        </h2>
+
+        <!-- Layout de Dos Columnas -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+          <!-- Columna Izquierda: Video Embed -->
+          <div class="lg:col-span-6">
+            <div class="video-wrapper">
+              <iframe width="560" height="315" src="https://www.youtube.com/embed/VXMFwqcj7Vs?si=nNNBPJLmLvPQ_lIz" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <p class="mt-2.5 text-xs sm:text-sm text-eerie/65 font-semibold flex items-center gap-2">
+              <i class="fa-solid fa-ear-listen text-flamingo"></i>
+              <span>Tip: En la primera vuelta, escucha sin mirar subtítulos.</span>
+            </p>
+          </div>
+
+          <!-- Columna Derecha: Preguntas de Contexto -->
+          <div class="lg:col-span-6 bg-softpink/65 border-2 border-lightpink rounded-3xl p-6 sm:p-7">
+            <div class="flex items-center gap-2.5 mb-4">
+              <span class="w-8 h-8 rounded-full bg-flamingo text-white flex items-center justify-center text-sm">
+                <i class="fa-solid fa-comments"></i>
+              </span>
+              <h3 class="font-heading text-2xl font-bold text-eerie">Preguntas de contexto</h3>
+            </div>
+
+            <ol class="space-y-3.5 text-sm sm:text-base font-medium text-eerie">
+              <li class="bg-white/90 rounded-xl p-3.5 border border-lightpink/80 flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-flamingo text-white font-heading font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <span><strong class="text-eerie">Primera escucha (sin pausas):</strong> ¿Cuál es el tema principal y qué tono tiene la conversación?</span>
+              </li>
+              <li class="bg-white/90 rounded-xl p-3.5 border border-lightpink/80 flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-lightpink text-eerie font-heading font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <span><strong class="text-eerie">Segunda escucha (detalles):</strong> ¿Qué palabras o frases lograste reconocer?</span>
+              </li>
+              <li class="bg-white/90 rounded-xl p-3.5 border border-lightpink/80 flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-lightpink text-eerie font-heading font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                <span><strong class="text-eerie">Conexión:</strong> ¿Notaste alguna unión de palabras o cambio de ritmo?</span>
+              </li>
+              <li class="bg-white/90 rounded-xl p-3.5 border border-lightpink/80 flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-eerie text-white font-heading font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+                <span><strong class="text-eerie">Tu opinión:</strong> ¿Cómo responderías a la pregunta que el entrevistador hace?</span>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: CIERRE / PLAN DE ENTRENAMIENTO ==================== -->
+    <section class="slide bg-eerie text-white px-6 sm:px-14 lg:px-24 py-10" data-slide="7">
+      <div class="max-w-5xl mx-auto w-full flex flex-col justify-center">
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 self-start bg-flamingo text-eerie px-4 py-1 rounded-full text-xs sm:text-sm font-bold tracking-wider uppercase mb-5">
+          <i class="fa-solid fa-route"></i>
+          <span>PRÓXIMOS PASOS</span>
+        </div>
+
+        <!-- Título -->
+        <h2 class="font-heading text-3xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight">
+          ¡Tu oído ya empezó a entrenarse, <span class="text-flamingo">felicidades</span>!
+        </h2>
+
+        <!-- 3 Pilares Resumen -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-8">
+          <div class="bg-white/5 border border-lightpink/30 rounded-2xl p-5 sm:p-6">
+            <div class="w-10 h-10 rounded-xl bg-flamingo text-eerie font-heading font-bold text-lg flex items-center justify-center mb-3">1</div>
+            <h3 class="font-heading text-xl font-bold text-lightpink mb-2">Clips reales y cortos</h3>
+            <p class="text-white/85 text-sm sm:text-base font-medium leading-relaxed">
+              Videos, entrevistas y noticias breves adaptadas a tu nivel.
+            </p>
+          </div>
+
+          <div class="bg-white/5 border border-lightpink/30 rounded-2xl p-5 sm:p-6">
+            <div class="w-10 h-10 rounded-xl bg-lightpink text-eerie font-heading font-bold text-lg flex items-center justify-center mb-3">2</div>
+            <h3 class="font-heading text-xl font-bold text-lightpink mb-2">Escucha activa sin estrés</h3>
+            <p class="text-white/85 text-sm sm:text-base font-medium leading-relaxed">
+              Primero comprendemos el contexto general, luego prestamos atención a los detalles.
+            </p>
+          </div>
+
+          <div class="bg-white/5 border border-lightpink/30 rounded-2xl p-5 sm:p-6">
+            <div class="w-10 h-10 rounded-xl bg-flamingo text-eerie font-heading font-bold text-lg flex items-center justify-center mb-3">3</div>
+            <h3 class="font-heading text-xl font-bold text-lightpink mb-2">Conversación natural</h3>
+            <p class="text-white/85 text-sm sm:text-base font-medium leading-relaxed">
+              Usamos tu buena base escrita como trampolín para hablar con fluidez.
+            </p>
+          </div>
+        </div>
+
+        <!-- Cierre Motivador -->
+        <div class="mt-8 pt-6 border-t border-white/15 flex flex-wrap items-center justify-between gap-4">
+          <p class="font-heading text-2xl sm:text-3xl font-bold text-flamingo">
+            ¿Listo para nuestra primera práctica?
+          </p>
+          <button onclick="goToSlide(0)" class="px-5 py-2.5 rounded-full bg-lightpink hover:bg-flamingo text-eerie font-bold text-sm transition-colors cursor-pointer">
+            <i class="fa-solid fa-rotate-left mr-1.5"></i> Volver al inicio
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Controles de Navegación Flotantes (Esquina Inferior Derecha) -->
+  <nav aria-label="Navegación de diapositivas" class="fixed bottom-5 right-6 z-50 flex items-center gap-2.5 bg-white/95 backdrop-blur-md border-2 border-lightpink px-3.5 py-2 rounded-full shadow-lg">
+    <button id="prevBtn" onclick="prevSlide()" aria-label="Diapositiva anterior" class="w-9 h-9 rounded-full flex items-center justify-center bg-softpink hover:bg-lightpink text-eerie disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer">
+      <i class="fa-solid fa-chevron-left text-sm"></i>
+    </button>
+
+    <span id="slideIndicator" class="font-heading font-bold text-sm sm:text-base text-eerie px-2.5 min-w-[60px] text-center">
+      1 / 7
+    </span>
+
+    <button id="nextBtn" onclick="nextSlide()" aria-label="Siguiente diapositiva" class="w-9 h-9 rounded-full flex items-center justify-center bg-flamingo hover:bg-lightpink text-eerie disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer">
+      <i class="fa-solid fa-chevron-right text-sm"></i>
+    </button>
+  </nav>
+
+  <!-- Lógica de Presentación -->
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    const progressBar = document.getElementById('progressBar');
+    const slideIndicator = document.getElementById('slideIndicator');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    let currentSlide = 0;
+
+    function updateDeck() {
+      slides.forEach((slide, index) => {
+        slide.classList.remove('active', 'prev');
+        if (index === currentSlide) {
+          slide.classList.add('active');
+          slide.scrollTop = 0;
+        } else if (index < currentSlide) {
+          slide.classList.add('prev');
+        }
+      });
+
+      // Actualizar indicador y barra de progreso
+      const step = currentSlide + 1;
+      slideIndicator.textContent = `${step} / ${totalSlides}`;
+      progressBar.style.width = `${(step / totalSlides) * 100}%`;
+
+      // Estado de botones
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === totalSlides - 1;
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) {
+        currentSlide++;
+        updateDeck();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        updateDeck();
+      }
+    }
+
+    function goToSlide(index) {
+      if (index >= 0 && index < totalSlides) {
+        currentSlide = index;
+        updateDeck();
+      }
+    }
+
+    // Navegación por teclado (Flechas izquierda/derecha y Barra Espaciadora)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide();
+      }
+    });
+
+    // Soporte táctil (Swipe en móviles/tablets)
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    document.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 50) {
+        if (diff > 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    // Inicializar estado
+    updateDeck();
+  </script>
+</body>
+</html>
