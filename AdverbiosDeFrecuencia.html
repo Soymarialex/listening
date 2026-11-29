@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adverbios de Frecuencia / Adverbs of Frequency</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Fredoka (Títulos) & Quicksand (Textos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            flamingo: '#FF79AC',
+            lightpink: '#FFB3D1',
+            softpink: '#FFEBF2',
+            eerie: '#121118',
+            mint: '#2EC4B6',
+          },
+          fontFamily: {
+            heading: ['Fredoka', 'sans-serif'],
+            body: ['Quicksand', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #FFFFFF;
+      color: #121118;
+      font-family: 'Quicksand', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Contenedor responsivo 16:9 para el video de YouTube */
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      height: 0;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      border: 3px solid #FFB3D1;
+      background-color: #121118;
+      box-shadow: 0 12px 28px -8px rgba(18, 17, 24, 0.12);
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Animaciones suaves de interacción */
+    .vocab-card, .activity-card {
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .vocab-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px -6px rgba(255, 121, 172, 0.25);
+    }
+
+    .sentence-input:focus {
+      outline: none;
+      border-color: #FF79AC;
+      box-shadow: 0 0 0 3px rgba(255, 121, 172, 0.22);
+    }
+  </style>
+</head>
+<body class="bg-white text-eerie min-h-screen">
+
+  <!-- Barra superior decorativa -->
+  <div class="w-full h-2 bg-gradient-to-r from-lightpink via-flamingo to-lightpink"></div>
+
+  <!-- Contenedor Principal -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-12 sm:space-y-16">
+
+    <!-- ==================== 1. ENCABEZADO BILINGÜE ==================== -->
+    <header class="bg-softpink/65 border-2 border-lightpink rounded-3xl p-6 sm:p-10 shadow-sm">
+      <!-- Badge superior -->
+      <div class="inline-flex items-center gap-2 bg-white border border-flamingo/40 text-flamingo px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wide mb-4 shadow-2xs">
+        <i class="fa-solid fa-headphones-simple"></i>
+        <span>Actividad de Escucha y Vocabulario / Listening &amp; Vocabulary Activity</span>
+      </div>
+
+      <!-- Título Principal -->
+      <h1 class="font-heading text-3xl sm:text-5xl font-bold text-eerie leading-tight">
+        Adverbios de frecuencia <span class="text-flamingo">/ Adverbs of Frequency</span>
+      </h1>
+
+      <!-- Instrucción Bilingüe -->
+      <div class="mt-4 space-y-2 text-base sm:text-lg font-medium text-eerie/90 leading-relaxed max-w-3xl">
+        <p>
+          <strong class="text-eerie">ES:</strong> Revisa este vocabulario antes de ver el video para entrenar tu oído y reconocer estas expresiones cuando las escuches.
+        </p>
+        <p class="text-eerie/75 italic">
+          <strong class="not-italic text-flamingo">EN:</strong> Review this vocabulary before watching the video to train your ear and spot these expressions when you hear them.
+        </p>
+      </div>
+    </header>
+
+    <!-- ==================== 2. VOCABULARIO DE FRECUENCIA ==================== -->
+    <section aria-labelledby="vocab-heading" class="space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-flamingo">Paso 1 • Step 1</span>
+          <h2 id="vocab-heading" class="font-heading text-2xl sm:text-3xl font-bold text-eerie">
+            Vocabulario clave <span class="text-flamingo">/ Key Vocabulary</span>
+          </h2>
+        </div>
+        <span class="text-xs sm:text-sm font-semibold text-eerie/70 bg-softpink px-3.5 py-1.5 rounded-full border border-lightpink">
+          100% <i class="fa-solid fa-arrow-right mx-1 text-flamingo"></i> 0% frecuencia
+        </span>
+      </div>
+
+      <!-- Grid de 10 tarjetas de vocabulario -->
+      <div id="vocabGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 sm:gap-4">
+        <!-- Se genera dinámicamente desde JS para mantener consistencia -->
+      </div>
+    </section>
+
+    <!-- ==================== 3. VIDEO: PRÁCTICA DE ESCUCHA ==================== -->
+    <section aria-labelledby="video-heading" class="bg-softpink/40 border-2 border-lightpink rounded-3xl p-6 sm:p-9 space-y-6">
+      <div class="space-y-2">
+        <span class="text-xs font-bold uppercase tracking-widest text-flamingo">Paso 2 • Step 2</span>
+        <h2 id="video-heading" class="font-heading text-2xl sm:text-3xl font-bold text-eerie">
+          Video: Práctica de escucha <span class="text-flamingo">/ Listening Practice</span>
+        </h2>
+      </div>
+
+      <!-- Instrucciones bilingües de escucha -->
+      <div class="bg-white border border-lightpink rounded-2xl p-4 sm:p-5 space-y-2.5 text-sm sm:text-base font-medium">
+        <p class="text-eerie leading-relaxed">
+          <i class="fa-solid fa-ear-listen text-flamingo mr-1.5"></i>
+          <strong>ES:</strong> Mira el video de <em>Easy Spanish</em>. Intenta escucharlo primero sin depender del texto para notar cómo suenan estas expresiones en conversación real.
+        </p>
+        <p class="text-eerie/75 italic leading-relaxed">
+          <strong class="not-italic text-flamingo">EN:</strong> Watch the <em>Easy Spanish</em> video. Try listening first without relying on the text to notice how these expressions sound in real conversation.
+        </p>
+      </div>
+
+      <!-- Reproductor Incrustado Responsivo -->
+      <div class="max-w-3xl mx-auto w-full space-y-3">
+        <div class="video-wrapper">
+          <iframe
+            src="https://www.youtube.com/embed/Bw-vloARFFk"
+            title="Easy Spanish — Adverbs of Frequency"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <!-- Enlace de respaldo -->
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-semibold text-eerie/75 pt-1">
+          <span>¿Problemas para reproducir aquí? / Trouble playing here?</span>
+          <a
+            href="https://www.youtube.com/watch?v=Bw-vloARFFk"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 text-flamingo hover:underline font-bold">
+            <span>Abrir en YouTube / Open on YouTube</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. ACTIVIDAD INTERACTIVA ==================== -->
+    <section aria-labelledby="activity-heading" class="space-y-6">
+      <div class="bg-white border-2 border-flamingo rounded-3xl p-6 sm:p-9 shadow-sm space-y-6">
+        <!-- Encabezado de la actividad -->
+        <div class="space-y-2">
+          <span class="text-xs font-bold uppercase tracking-widest text-flamingo">Paso 3 • Step 3</span>
+          <h2 id="activity-heading" class="font-heading text-2xl sm:text-3xl font-bold text-eerie">
+            Actividad <span class="text-flamingo">/ Activity</span>
+          </h2>
+
+          <div class="pt-2 space-y-1.5 text-base sm:text-lg font-medium">
+            <p class="text-eerie">
+              <strong>ES:</strong> Elige expresiones con las que te sientes identificado y escribe una oración por cada adverbio de frecuencia. <em>(Usa el tiempo presente para hablar de tus hábitos o rutinas).</em>
+            </p>
+            <p class="text-eerie/75 italic">
+              <strong class="not-italic text-flamingo">EN:</strong> Choose expressions you relate to and write one sentence for each adverb of frequency. <em>(Use the present tense to talk about your habits or routines).</em>
+            </p>
+          </div>
+        </div>
+
+        <!-- Barra de estado y filtro rápido -->
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-softpink/60 border border-lightpink rounded-2xl px-4 py-3">
+          <div class="flex items-center gap-2 text-sm font-bold text-eerie">
+            <span class="w-2.5 h-2.5 rounded-full bg-flamingo inline-block"></span>
+            <span>Haz clic en cada tarjeta para seleccionarla o desmarcarla / Click cards to select or unselect</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="selectedCounter" class="text-xs sm:text-sm font-bold bg-white text-flamingo border border-flamingo/40 px-3 py-1 rounded-full">
+              6 seleccionadas
+            </span>
+            <button
+              type="button"
+              onclick="selectAllCards()"
+              class="text-xs sm:text-sm font-bold bg-lightpink hover:bg-flamingo hover:text-white text-eerie px-3 py-1 rounded-full transition-colors cursor-pointer">
+              Todas / All
+            </button>
+          </div>
+        </div>
+
+        <!-- Grid interactivo con los 10 adverbios -->
+        <div id="activityGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Renderizado dinámicamente -->
+        </div>
+
+        <!-- Zona de Acciones: Copiar Respuestas y Limpiar -->
+        <div class="pt-4 border-t border-lightpink space-y-3">
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+            <button
+              type="button"
+              onclick="clearAllSentences()"
+              class="px-5 py-3 rounded-2xl border-2 border-lightpink hover:border-flamingo text-eerie/80 hover:text-eerie font-bold text-sm sm:text-base transition-colors cursor-pointer flex items-center justify-center gap-2">
+              <i class="fa-solid fa-eraser"></i>
+              <span>Limpiar texto / Clear text</span>
+            </button>
+
+            <button
+              id="copyBtn"
+              type="button"
+              onclick="copyAnswers()"
+              class="px-7 py-3.5 rounded-2xl bg-flamingo hover:bg-lightpink text-white hover:text-eerie font-heading font-bold text-base sm:text-lg shadow-md transition-all cursor-pointer flex items-center justify-center gap-2.5">
+              <i id="copyIcon" class="fa-regular fa-copy"></i>
+              <span id="copyBtnText">Copiar mis respuestas / Copy my answers</span>
+            </button>
+          </div>
+
+          <!-- Nota aclaratoria para pegar en Preply -->
+          <p class="text-xs sm:text-sm font-semibold text-eerie/75 text-center sm:text-right flex items-center justify-center sm:justify-end gap-1.5">
+            <i class="fa-solid fa-paper-plane text-flamingo"></i>
+            <span>Luego pégalo en el chat de Preply para que pueda verlo. / Then paste it into our Preply chat so I can review it!</span>
+          </p>
+        </div>
+
+        <!-- Mensaje de confirmación visual -->
+        <div id="feedbackBanner" role="status" aria-live="polite" class="hidden rounded-2xl p-4 bg-mint/15 border-2 border-mint text-eerie font-bold text-sm sm:text-base flex items-center gap-3">
+          <i class="fa-solid fa-circle-check text-mint text-xl shrink-0"></i>
+          <span id="feedbackMessage">¡Respuestas copiadas! Pégalas en el chat de Preply para que pueda verlas. / Answers copied! Paste them into our Preply chat so I can review them.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4B. PASO 4: VOCABULARIO NUEVO ==================== -->
+    <section aria-labelledby="new-vocab-heading" class="space-y-6">
+      <div class="bg-softpink/45 border-2 border-lightpink rounded-3xl p-6 sm:p-9 shadow-sm space-y-6">
+        <!-- Encabezado del Paso 4 -->
+        <div class="space-y-2">
+          <span class="text-xs font-bold uppercase tracking-widest text-flamingo">Paso 4 • Step 4</span>
+          <h2 id="new-vocab-heading" class="font-heading text-2xl sm:text-3xl font-bold text-eerie">
+            ¿Encontraste palabras nuevas? <span class="text-flamingo">/ Did you find new words?</span>
+          </h2>
+
+          <div class="pt-2 space-y-1.5 text-base sm:text-lg font-medium">
+            <p class="text-eerie">
+              <strong>ES:</strong> ¿Encontraste palabras nuevas en el video? Escríbelas aquí e intenta usarlas en contexto (o tráelas a nuestra próxima clase para hablar sobre ellas).
+            </p>
+            <p class="text-eerie/75 italic">
+              <strong class="not-italic text-flamingo">EN:</strong> Did you find new words in the video? Write them here and try using them in context (or bring them to our next class to talk about them).
+            </p>
+          </div>
+        </div>
+
+        <!-- Lista dinámica de filas de vocabulario nuevo -->
+        <div id="newVocabList" class="space-y-3.5">
+          <!-- Renderizado dinámicamente desde JS (inicia con 3 filas) -->
+        </div>
+
+        <!-- Botón para agregar más filas -->
+        <div>
+          <button
+            type="button"
+            onclick="addNewVocabRow()"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-lightpink/60 border-2 border-lightpink hover:border-flamingo text-eerie font-bold text-sm sm:text-base transition-colors cursor-pointer shadow-2xs">
+            <i class="fa-solid fa-plus text-flamingo"></i>
+            <span>Agregar palabra / Add word</span>
+          </button>
+        </div>
+
+        <!-- Zona de Acciones del Paso 4 -->
+        <div class="pt-4 border-t border-lightpink space-y-3">
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+            <button
+              type="button"
+              onclick="clearNewVocab()"
+              class="px-5 py-3 rounded-2xl border-2 border-lightpink hover:border-flamingo bg-white text-eerie/80 hover:text-eerie font-bold text-sm sm:text-base transition-colors cursor-pointer flex items-center justify-center gap-2">
+              <i class="fa-solid fa-eraser"></i>
+              <span>Limpiar vocabulario / Clear vocabulary</span>
+            </button>
+
+            <button
+              id="copyVocabBtn"
+              type="button"
+              onclick="copyNewVocab()"
+              class="px-7 py-3.5 rounded-2xl bg-flamingo hover:bg-lightpink text-white hover:text-eerie font-heading font-bold text-base sm:text-lg shadow-md transition-all cursor-pointer flex items-center justify-center gap-2.5">
+              <i id="copyVocabIcon" class="fa-regular fa-copy"></i>
+              <span id="copyVocabBtnText">Copiar vocabulario nuevo / Copy new vocabulary</span>
+            </button>
+          </div>
+
+          <!-- Nota aclaratoria para pegar en Preply -->
+          <p class="text-xs sm:text-sm font-semibold text-eerie/75 text-center sm:text-right flex items-center justify-center sm:justify-end gap-1.5">
+            <i class="fa-solid fa-paper-plane text-flamingo"></i>
+            <span>Copia el vocabulario y pégalo en el chat de Preply para que pueda verlo. / Copy your vocabulary and paste it into our Preply chat so I can see it!</span>
+          </p>
+        </div>
+
+        <!-- Mensaje de confirmación visual del Paso 4 -->
+        <div id="vocabFeedbackBanner" role="status" aria-live="polite" class="hidden rounded-2xl p-4 bg-mint/15 border-2 border-mint text-eerie font-bold text-sm sm:text-base flex items-center gap-3">
+          <i class="fa-solid fa-circle-check text-mint text-xl shrink-0"></i>
+          <span id="vocabFeedbackMessage">¡Vocabulario copiado! Pégalo en el chat de Preply para que pueda verlo. / Vocabulary copied! Paste it into our Preply chat so I can see it!</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. CTA / PERFIL DE PREPLY ==================== -->
+    <section aria-label="Reserva una clase en Preply" class="bg-softpink/75 border-2 border-lightpink rounded-3xl p-6 sm:p-9 text-center space-y-5 shadow-sm">
+      <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-white border border-flamingo/40 text-flamingo text-xl shadow-2xs mx-auto">
+        <i class="fa-solid fa-graduation-cap"></i>
+      </div>
+
+      <div class="space-y-1.5 max-w-2xl mx-auto">
+        <h2 class="font-heading text-2xl sm:text-3xl font-bold text-eerie">
+          ¿Quieres seguir practicando español conmigo?
+        </h2>
+        <p class="text-base sm:text-lg font-medium text-eerie/75 italic">
+          Want to keep practicing Spanish with me?
+        </p>
+      </div>
+
+      <div class="pt-1">
+        <a
+          href="https://preply.in/MAR%C3%8DA7ES19562803102?ts=17959218"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-flamingo hover:bg-lightpink text-white hover:text-eerie font-heading font-bold text-base sm:text-lg shadow-md transition-all">
+          <span>Reserva una clase en Preply / Book a lesson on Preply</span>
+          <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- Pie de página sutil -->
+    <footer class="text-center text-xs sm:text-sm font-semibold text-eerie/55 pb-4">
+      Práctica de Español • Vocabulario en contexto y comprensión auditiva
+    </footer>
+
+  </main>
+
+  <script>
+    // Datos de los 10 adverbios de frecuencia (ordenados de mayor a menor frecuencia)
+    const adverbsData = [
+      { id: 'siempre', es: 'Siempre', en: 'Always', pct: 100, defaultSelected: true, placeholder: 'Ej: Siempre tomo café por la mañana...' },
+      { id: 'todos_los_dias', es: 'Todos los días', en: 'Every day', pct: 95, defaultSelected: false, placeholder: 'Ej: Todos los días estudio español 20 minutos...' },
+      { id: 'casi_siempre', es: 'Casi siempre', en: 'Almost always', pct: 85, defaultSelected: false, placeholder: 'Ej: Casi siempre cocino en casa...' },
+      { id: 'normalmente', es: 'Normalmente', en: 'Normally / Usually', pct: 75, defaultSelected: true, placeholder: 'Ej: Normalmente trabajo desde casa...' },
+      { id: 'a_veces', es: 'A veces', en: 'Sometimes', pct: 50, defaultSelected: true, placeholder: 'Ej: A veces salgo a caminar por la tarde...' },
+      { id: 'de_vez_en_cuando', es: 'De vez en cuando', en: 'From time to time / Occasionally', pct: 35, defaultSelected: true, placeholder: 'Ej: De vez en cuando viajo a la playa...' },
+      { id: 'casi_nunca', es: 'Casi nunca', en: 'Almost never', pct: 20, defaultSelected: false, placeholder: 'Ej: Casi nunca veo televisión...' },
+      { id: 'rara_vez', es: 'Rara vez', en: 'Rarely / Seldom', pct: 12, defaultSelected: true, placeholder: 'Ej: Rara vez como comida rápida...' },
+      { id: 'nunca', es: 'Nunca', en: 'Never', pct: 0, defaultSelected: true, placeholder: 'Ej: Nunca duermo sin leer un poco...' },
+      { id: 'jamas', es: 'Jamás', en: 'Never / Ever (emphatic)', pct: 0, defaultSelected: false, placeholder: 'Ej: Jamás olvido mis llaves...' },
+    ];
+
+    // Estado de selección y respuestas del estudiante
+    const state = {
+      selected: {},
+      sentences: {},
+    };
+
+    adverbsData.forEach((item) => {
+      state.selected[item.id] = item.defaultSelected;
+      state.sentences[item.id] = '';
+    });
+
+    // Renderizar Sección 1: Tarjetas de Vocabulario
+    function renderVocabGrid() {
+      const grid = document.getElementById('vocabGrid');
+      grid.innerHTML = adverbsData.map((item) => `
+        <div class="vocab-card bg-white border-2 border-lightpink rounded-2xl p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-heading text-lg font-bold text-eerie">${item.es}</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-softpink text-flamingo">
+                ${item.pct}%
+              </span>
+            </div>
+            <p class="text-sm font-semibold text-eerie/70">${item.en}</p>
+          </div>
+          <!-- Barra visual de frecuencia -->
+          <div class="mt-3 w-full h-2 bg-softpink rounded-full overflow-hidden">
+            <div class="h-full bg-flamingo rounded-full" style="width: ${item.pct}%;"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Renderizar Sección 3: Tarjetas Interactivas de Oraciones
+    function renderActivityGrid() {
+      const grid = document.getElementById('activityGrid');
+      grid.innerHTML = adverbsData.map((item) => {
+        const isSelected = state.selected[item.id];
+        const value = state.sentences[item.id] || '';
+        const hasText = value.trim().length > 0;
+
+        const cardClasses = isSelected
+          ? 'bg-softpink/75 border-flamingo shadow-sm'
+          : 'bg-white border-lightpink/80 opacity-80 hover:opacity-100';
+
+        return `
+          <div
+            data-card-id="${item.id}"
+            onclick="toggleCard('${item.id}', event)"
+            class="activity-card border-2 rounded-2xl p-4 sm:p-5 cursor-pointer flex flex-col justify-between ${cardClasses}">
+            
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-heading text-lg sm:text-xl font-bold text-eerie">${item.es}</span>
+                  <span class="text-xs sm:text-sm font-semibold text-eerie/70">/ ${item.en}</span>
+                </div>
+              </div>
+
+              <!-- Indicador de selección -->
+              <span class="w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-colors ${
+                isSelected
+                  ? (hasText ? 'bg-mint text-white' : 'bg-flamingo text-white')
+                  : 'bg-softpink text-eerie/40 border border-lightpink'
+              }">
+                <i class="fa-solid ${isSelected ? 'fa-check' : 'fa-plus'} text-xs"></i>
+              </span>
+            </div>
+
+            ${isSelected ? `
+              <div class="mt-3" onclick="event.stopPropagation()">
+                <label for="input-${item.id}" class="sr-only">Oración con ${item.es}</label>
+                <input
+                  id="input-${item.id}"
+                  type="text"
+                  value="${escapeHtml(value)}"
+                  placeholder="${item.placeholder}"
+                  oninput="updateSentence('${item.id}', this.value)"
+                  onkeydown="handleInputEnter(event, '${item.id}')"
+                  class="sentence-input w-full bg-white border-2 ${hasText ? 'border-mint' : 'border-lightpink'} rounded-xl px-3.5 py-2.5 text-sm sm:text-base font-medium text-eerie placeholder:text-eerie/40 transition-colors"
+                />
+              </div>
+            ` : `
+              <p class="mt-2 text-xs font-semibold text-eerie/55">
+                Haz clic para escribir una oración / Click to write a sentence
+              </p>
+            `}
+          </div>
+        `;
+      }).join('');
+
+      updateCounter();
+    }
+
+    // Escapar comillas en atributos HTML
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    // Activar o desactivar tarjeta
+    function toggleCard(id, event) {
+      state.selected[id] = !state.selected[id];
+      renderActivityGrid();
+
+      if (state.selected[id]) {
+        const input = document.getElementById(`input-${id}`);
+        if (input) input.focus();
+      }
+    }
+
+    // Seleccionar todas las tarjetas
+    function selectAllCards() {
+      adverbsData.forEach((item) => {
+        state.selected[item.id] = true;
+      });
+      renderActivityGrid();
+    }
+
+    // Actualizar oración escrita
+    function updateSentence(id, val) {
+      state.sentences[id] = val;
+      const input = document.getElementById(`input-${id}`);
+      const card = document.querySelector(`[data-card-id="${id}"]`);
+      if (input && card) {
+        const badge = card.querySelector('span.rounded-full');
+        if (val.trim().length > 0) {
+          input.classList.remove('border-lightpink');
+          input.classList.add('border-mint');
+          if (badge) {
+            badge.classList.remove('bg-flamingo');
+            badge.classList.add('bg-mint');
+          }
+        } else {
+          input.classList.remove('border-mint');
+          input.classList.add('border-lightpink');
+          if (badge) {
+            badge.classList.remove('bg-mint');
+            badge.classList.add('bg-flamingo');
+          }
+        }
+      }
+    }
+
+    // Navegar con Enter al siguiente campo visible
+    function handleInputEnter(event, currentId) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        const inputs = Array.from(document.querySelectorAll('.sentence-input'));
+        const currentIndex = inputs.findIndex((el) => el.id === `input-${currentId}`);
+        if (currentIndex !== -1 && currentIndex < inputs.length - 1) {
+          inputs[currentIndex + 1].focus();
+        } else {
+          copyAnswers();
+        }
+      }
+    }
+
+    // Actualizar contador de tarjetas activas
+    function updateCounter() {
+      const count = Object.values(state.selected).filter(Boolean).length;
+      const counterEl = document.getElementById('selectedCounter');
+      counterEl.textContent = `${count} ${count === 1 ? 'seleccionada' : 'seleccionadas'}`;
+    }
+
+    // Limpiar oraciones escritas
+    function clearAllSentences() {
+      adverbsData.forEach((item) => {
+        state.sentences[item.id] = '';
+      });
+      renderActivityGrid();
+      hideFeedback();
+    }
+
+    // Copiar respuestas al portapapeles (usando execCommand como respaldo seguro en iframes)
+    function copyAnswers() {
+      const lines = [];
+      adverbsData.forEach((item) => {
+        if (state.selected[item.id]) {
+          const text = (state.sentences[item.id] || '').trim();
+          if (text.length > 0) {
+            lines.push(`• ${item.es} (${item.en}): ${text}`);
+          }
+        }
+      });
+
+      const banner = document.getElementById('feedbackBanner');
+      const message = document.getElementById('feedbackMessage');
+
+      if (lines.length === 0) {
+        banner.classList.remove('hidden', 'bg-mint/15', 'border-mint');
+        banner.classList.add('bg-softpink', 'border-flamingo');
+        banner.querySelector('i').className = 'fa-solid fa-circle-info text-flamingo text-xl shrink-0';
+        message.textContent = 'Escribe al menos una oración antes de copiar. / Please write at least one sentence before copying.';
+        return;
+      }
+
+      const formattedOutput = `Mis oraciones con adverbios de frecuencia:\n\n${lines.join('\n')}`;
+
+      // Método compatible con iframes usando textarea temporal y execCommand
+      const tempTextArea = document.createElement('textarea');
+      tempTextArea.value = formattedOutput;
+      tempTextArea.style.position = 'fixed';
+      tempTextArea.style.left = '-9999px';
+      document.body.appendChild(tempTextArea);
+      tempTextArea.select();
+
+      try {
+        document.execCommand('copy');
+        showCopySuccess(lines.length);
+      } catch (err) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(formattedOutput).then(() => showCopySuccess(lines.length));
+        }
+      } finally {
+        document.body.removeChild(tempTextArea);
+      }
+    }
+
+    function showCopySuccess(count) {
+      const copyBtn = document.getElementById('copyBtn');
+      const copyIcon = document.getElementById('copyIcon');
+      const copyBtnText = document.getElementById('copyBtnText');
+      const banner = document.getElementById('feedbackBanner');
+      const message = document.getElementById('feedbackMessage');
+
+      // Cambiar botón a Verde Menta (#2EC4B6)
+      copyBtn.classList.remove('bg-flamingo', 'hover:bg-lightpink', 'hover:text-eerie');
+      copyBtn.classList.add('bg-mint', 'text-white');
+      copyIcon.className = 'fa-solid fa-check';
+      copyBtnText.textContent = '¡Copiado! / Copied!';
+
+      // Mostrar banner de validación positiva
+      banner.classList.remove('hidden', 'bg-softpink', 'border-flamingo');
+      banner.classList.add('bg-mint/15', 'border-mint');
+      banner.querySelector('i').className = 'fa-solid fa-circle-check text-mint text-xl shrink-0';
+      message.textContent = `¡Listo! Se copiaron ${count} ${count === 1 ? 'oración' : 'oraciones'}. Pégalas en el chat de Preply para que pueda verlas. / Done! Copied ${count} ${count === 1 ? 'sentence' : 'sentences'}. Paste them into our Preply chat so I can review them!`;
+
+      setTimeout(() => {
+        copyBtn.classList.remove('bg-mint');
+        copyBtn.classList.add('bg-flamingo', 'hover:bg-lightpink', 'hover:text-eerie');
+        copyIcon.className = 'fa-regular fa-copy';
+        copyBtnText.textContent = 'Copiar mis respuestas / Copy my answers';
+      }, 3000);
+    }
+
+    function hideFeedback() {
+      document.getElementById('feedbackBanner').classList.add('hidden');
+    }
+
+    // ==================== LÓGICA DEL PASO 4: VOCABULARIO NUEVO ====================
+    let newVocabItems = [
+      { id: 1, word: '', context: '' },
+      { id: 2, word: '', context: '' },
+      { id: 3, word: '', context: '' },
+    ];
+    let nextVocabId = 4;
+
+    function renderNewVocabList() {
+      const container = document.getElementById('newVocabList');
+      container.innerHTML = newVocabItems.map((item, idx) => {
+        const hasWord = item.word.trim().length > 0;
+        const hasContext = item.context.trim().length > 0;
+
+        return `
+          <div class="bg-white border-2 ${hasWord ? 'border-flamingo' : 'border-lightpink'} rounded-2xl p-4 sm:p-5 transition-colors">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="inline-flex items-center gap-2 text-xs sm:text-sm font-heading font-bold text-eerie">
+                <span class="w-6 h-6 rounded-full ${hasWord ? 'bg-mint text-white' : 'bg-lightpink text-eerie'} flex items-center justify-center text-xs">
+                  ${idx + 1}
+                </span>
+                <span>Palabra o expresión / Word or expression</span>
+              </span>
+              ${newVocabItems.length > 1 ? `
+                <button
+                  type="button"
+                  onclick="removeNewVocabRow(${item.id})"
+                  aria-label="Eliminar fila"
+                  class="text-xs font-bold text-eerie/45 hover:text-flamingo px-2 py-1 rounded-lg transition-colors cursor-pointer">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              ` : ''}
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+              <div class="md:col-span-5">
+                <input
+                  type="text"
+                  value="${escapeHtml(item.word)}"
+                  placeholder="Palabra o expresión / Word..."
+                  oninput="updateNewVocabField(${item.id}, 'word', this.value)"
+                  class="sentence-input w-full bg-softpink/35 border-2 ${hasWord ? 'border-mint' : 'border-lightpink'} rounded-xl px-3.5 py-2.5 text-sm sm:text-base font-bold text-eerie placeholder:text-eerie/40 transition-colors"
+                />
+              </div>
+              <div class="md:col-span-7">
+                <input
+                  type="text"
+                  value="${escapeHtml(item.context)}"
+                  placeholder="Oración en contexto o nota (opcional) / Sentence in context or note (optional)..."
+                  oninput="updateNewVocabField(${item.id}, 'context', this.value)"
+                  class="sentence-input w-full bg-white border-2 ${hasContext ? 'border-mint' : 'border-lightpink'} rounded-xl px-3.5 py-2.5 text-sm sm:text-base font-medium text-eerie placeholder:text-eerie/40 transition-colors"
+                />
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addNewVocabRow() {
+      newVocabItems.push({ id: nextVocabId++, word: '', context: '' });
+      renderNewVocabList();
+    }
+
+    function removeNewVocabRow(id) {
+      if (newVocabItems.length <= 1) return;
+      newVocabItems = newVocabItems.filter((item) => item.id !== id);
+      renderNewVocabList();
+    }
+
+    function updateNewVocabField(id, field, value) {
+      const target = newVocabItems.find((item) => item.id === id);
+      if (target) {
+        target[field] = value;
+      }
+    }
+
+    function clearNewVocab() {
+      newVocabItems = [
+        { id: 1, word: '', context: '' },
+        { id: 2, word: '', context: '' },
+        { id: 3, word: '', context: '' },
+      ];
+      nextVocabId = 4;
+      renderNewVocabList();
+      document.getElementById('vocabFeedbackBanner').classList.add('hidden');
+    }
+
+    function copyNewVocab() {
+      const lines = [];
+      newVocabItems.forEach((item) => {
+        const w = item.word.trim();
+        const c = item.context.trim();
+        if (w.length > 0) {
+          lines.push(c.length > 0 ? `• ${w} — "${c}"` : `• ${w}`);
+        } else if (c.length > 0) {
+          lines.push(`• "${c}"`);
+        }
+      });
+
+      const banner = document.getElementById('vocabFeedbackBanner');
+      const message = document.getElementById('vocabFeedbackMessage');
+
+      if (lines.length === 0) {
+        banner.classList.remove('hidden', 'bg-mint/15', 'border-mint');
+        banner.classList.add('bg-white', 'border-flamingo');
+        banner.querySelector('i').className = 'fa-solid fa-circle-info text-flamingo text-xl shrink-0';
+        message.textContent = 'Escribe al menos una palabra o expresión antes de copiar. / Please write at least one word or expression before copying.';
+        return;
+      }
+
+      const formattedOutput = `Vocabulario nuevo del video:\n\n${lines.join('\n')}`;
+
+      const tempTextArea = document.createElement('textarea');
+      tempTextArea.value = formattedOutput;
+      tempTextArea.style.position = 'fixed';
+      tempTextArea.style.left = '-9999px';
+      document.body.appendChild(tempTextArea);
+      tempTextArea.select();
+
+      try {
+        document.execCommand('copy');
+        showVocabCopySuccess(lines.length);
+      } catch (err) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(formattedOutput).then(() => showVocabCopySuccess(lines.length));
+        }
+      } finally {
+        document.body.removeChild(tempTextArea);
+      }
+    }
+
+    function showVocabCopySuccess(count) {
+      const btn = document.getElementById('copyVocabBtn');
+      const icon = document.getElementById('copyVocabIcon');
+      const btnText = document.getElementById('copyVocabBtnText');
+      const banner = document.getElementById('vocabFeedbackBanner');
+      const message = document.getElementById('vocabFeedbackMessage');
+
+      btn.classList.remove('bg-flamingo', 'hover:bg-lightpink', 'hover:text-eerie');
+      btn.classList.add('bg-mint', 'text-white');
+      icon.className = 'fa-solid fa-check';
+      btnText.textContent = '¡Vocabulario copiado! / Vocabulary copied!';
+
+      banner.classList.remove('hidden', 'bg-white', 'border-flamingo');
+      banner.classList.add('bg-mint/15', 'border-mint');
+      banner.querySelector('i').className = 'fa-solid fa-circle-check text-mint text-xl shrink-0';
+      message.textContent = `¡Listo! Se ${count === 1 ? 'copió 1 palabra' : `copiaron ${count} palabras`}. Pégalo en el chat de Preply para que pueda verlo. / Done! Copied ${count} ${count === 1 ? 'entry' : 'entries'}. Paste it into our Preply chat so I can see it!`;
+
+      setTimeout(() => {
+        btn.classList.remove('bg-mint');
+        btn.classList.add('bg-flamingo', 'hover:bg-lightpink', 'hover:text-eerie');
+        icon.className = 'fa-regular fa-copy';
+        btnText.textContent = 'Copiar vocabulario nuevo / Copy new vocabulary';
+      }, 3000);
+    }
+
+    // Inicializar página
+    renderVocabGrid();
+    renderActivityGrid();
+    renderNewVocabList();
+  </script>
+</body>
+</html>
