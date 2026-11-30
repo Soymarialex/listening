@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valencia ya no es lo que era: Escucha real en España</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Fredoka (Títulos) & Quicksand (Cuerpo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            flamingo: '#FF79AC',
+            lightpink: '#FFB3D1',
+            softpink: '#FFEBF2',
+            eerie: '#121118',
+            mint: '#2EC4B6',
+          },
+          fontFamily: {
+            heading: ['Fredoka', 'sans-serif'],
+            body: ['Quicksand', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #FFFFFF;
+      color: #121118;
+      font-family: 'Quicksand', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Contenedor responsivo 16:9 para el video */
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      height: 0;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      border: 3px solid #FFB3D1;
+      background-color: #121118;
+      box-shadow: 0 14px 32px -8px rgba(18, 17, 24, 0.14);
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Animación suave de entrada de cada parte del carrusel */
+    @keyframes slideFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .slide-animate {
+      animation: slideFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Desenfoque opcional para entrenar el oído limpio primero */
+    .transcript-hidden {
+      filter: blur(7px);
+      user-select: none;
+      opacity: 0.45;
+      transition: filter 0.25s ease, opacity 0.25s ease;
+    }
+
+    .transcript-visible {
+      filter: blur(0);
+      user-select: text;
+      opacity: 1;
+      transition: filter 0.25s ease, opacity 0.25s ease;
+    }
+  </style>
+</head>
+<body class="bg-white text-eerie min-h-screen">
+
+  <!-- Barra superior decorativa -->
+  <div class="w-full h-2 bg-gradient-to-r from-lightpink via-flamingo to-lightpink"></div>
+
+  <!-- Contenedor Principal -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-12 sm:space-y-16">
+
+    <!-- ==================== 1. ENCABEZADO ==================== -->
+    <header class="bg-softpink/65 border-2 border-lightpink rounded-3xl p-6 sm:p-10 shadow-sm">
+      <div class="inline-flex items-center gap-2 bg-white border border-flamingo/40 text-flamingo px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wide mb-4 shadow-2xs">
+        <i class="fa-solid fa-ear-listen"></i>
+        <span>Entrenamiento Auditivo • Español de España</span>
+      </div>
+
+      <h1 class="font-heading text-3xl sm:text-5xl font-bold text-eerie leading-tight">
+        Valencia ya no es lo que era: <span class="text-flamingo">Escucha real en España</span>
+      </h1>
+
+      <div class="mt-4 space-y-2 text-base sm:text-lg font-medium text-eerie/90 leading-relaxed max-w-3xl">
+        <p>
+          <strong class="text-eerie">ES:</strong> Entrena tu oído con una entrevista real grabada en Valencia: escucha el ritmo natural de España, analiza cómo se unen las palabras y domina vocabulario útil en contexto.
+        </p>
+        <p class="text-eerie/75 italic">
+          <strong class="not-italic text-flamingo">EN:</strong> Train your ear with a real street interview recorded in Valencia: listen to the natural rhythm of Spain, analyze connected speech, and master useful vocabulary in context.
+        </p>
+      </div>
+    </header>
+
+    <!-- ==================== 2. VIDEO INCRUSTADO ==================== -->
+    <section aria-labelledby="video-section-title" class="bg-softpink/40 border-2 border-lightpink rounded-3xl p-6 sm:p-9 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-flamingo">Paso 1 • Step 1</span>
+          <h2 id="video-section-title" class="font-heading text-2xl sm:text-3xl font-bold text-eerie">
+            Entrevista en Valencia <span class="text-flamingo">/ Street Interview</span>
+          </h2>
+        </div>
+        <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold bg-white border border-lightpink text-eerie px-3.5 py-1.5 rounded-full">
+          <i class="fa-solid fa-scissors text-flamingo"></i>
+          <span>Dividido en 10 partes</span>
+        </span>
+      </div>
+
+      <div class="max-w-3xl mx-auto w-full space-y-3">
+        <div class="video-wrapper">
+          <iframe
+            src="https://www.youtube.com/embed/qrQN0AsZLyA"
+            title="Valencia ya no es lo que era — Escucha real en España"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-semibold text-eerie/75 pt-1">
+          <span>¿Prefieres verlo directamente en YouTube? / Prefer watching directly on YouTube?</span>
+          <a
+            href="https://youtu.be/qrQN0AsZLyA?si=A3RJkX-E_C1xIZw0"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 text-flamingo hover:underline font-bold">
+            <span>Abrir en YouTube / Open on YouTube</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. CARRUSEL DESLIZABLE DE 10 PARTES ==================== -->
+    <section aria-labelledby="carousel-section-title" class="space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-flamingo">Paso 2 • Step 2</span>
+          <h2 id="carousel-section-title" class="font-heading text-2xl sm:text-3xl font-bold text-eerie">
+            Análisis por fragmentos <span class="text-flamingo">/ Breakdown by Parts</span>
+          </h2>
+        </div>
+
+        <!-- Botón global para ocultar/mostrar transcripción -->
+        <button
+          id="toggleTranscriptBtn"
+          type="button"
+          onclick="toggleTranscriptVisibility()"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-softpink hover:bg-lightpink border border-flamingo/40 text-eerie font-bold text-xs sm:text-sm transition-colors cursor-pointer">
+          <i id="toggleTranscriptIcon" class="fa-solid fa-eye-slash text-flamingo"></i>
+          <span id="toggleTranscriptLabel">Ocultar transcripción (solo oído) / Hide transcript</span>
+        </button>
+      </div>
+
+      <!-- Tarjeta Principal del Carrusel -->
+      <div class="bg-white border-2 border-flamingo rounded-3xl shadow-sm overflow-hidden">
+        <!-- Barra de progreso del carrusel -->
+        <div class="w-full h-2 bg-softpink">
+          <div id="carouselProgressBar" class="h-full bg-flamingo transition-all duration-300 ease-out" style="width: 10%;"></div>
+        </div>
+
+        <!-- Barra superior de navegación -->
+        <div class="bg-softpink/60 border-b border-lightpink px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span id="partBadge" class="bg-flamingo text-white font-heading font-bold text-sm sm:text-base px-4 py-1 rounded-full shadow-2xs">
+              Parte 1 de 10
+            </span>
+            <span id="partSubtitle" class="text-xs sm:text-sm font-bold text-eerie/75 hidden sm:inline">
+              La premisa de Valencia
+            </span>
+          </div>
+
+          <!-- Botones Anterior / Siguiente -->
+          <div class="flex items-center gap-2">
+            <button
+              id="prevPartBtn"
+              type="button"
+              onclick="prevPart()"
+              aria-label="Parte anterior"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-lightpink border border-lightpink text-eerie font-bold text-xs sm:text-sm disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer">
+              <i class="fa-solid fa-chevron-left text-xs"></i>
+              <span>Anterior</span>
+            </button>
+
+            <button
+              id="nextPartBtn"
+              type="button"
+              onclick="nextPart()"
+              aria-label="Siguiente parte"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-flamingo hover:bg-lightpink text-white hover:text-eerie font-bold text-xs sm:text-sm disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer">
+              <span>Siguiente</span>
+              <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cuerpo dinámico de la diapositiva actual -->
+        <div id="slideStage" class="p-6 sm:p-9 space-y-7">
+          <!-- Renderizado dinámicamente por JS -->
+        </div>
+
+        <!-- Barra inferior con puntos clicables -->
+        <div class="bg-softpink/40 border-t border-lightpink px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+          <span class="text-xs font-semibold text-eerie/65">
+            <i class="fa-solid fa-keyboard text-flamingo mr-1"></i>
+            También puedes usar las flechas <kbd class="px-1.5 py-0.5 bg-white border border-lightpink rounded text-eerie">←</kbd> <kbd class="px-1.5 py-0.5 bg-white border border-lightpink rounded text-eerie">→</kbd>
+          </span>
+
+          <div id="carouselDots" class="flex items-center gap-1.5 sm:gap-2" role="tablist" aria-label="Selector de partes">
+            <!-- Puntos 1 al 10 -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. SECCIÓN GRAMATICAL 1: EL «SE» IMPERSONAL ==================== -->
+    <section aria-labelledby="se-impersonal-title" class="bg-softpink/50 border-2 border-lightpink rounded-3xl p-6 sm:p-9 space-y-6">
+      <div class="space-y-2">
+        <span class="text-xs font-bold uppercase tracking-widest text-flamingo">Gramática en Contexto • Grammar in Context</span>
+        <h2 id="se-impersonal-title" class="font-heading text-2xl sm:text-3xl font-bold text-eerie">
+          El «se» impersonal <span class="text-flamingo">/ Impersonal “se”</span>
+        </h2>
+      </div>
+
+      <!-- Explicación bilingüe -->
+      <div class="bg-white border border-lightpink rounded-2xl p-5 sm:p-6 space-y-3 text-base sm:text-lg font-medium leading-relaxed">
+        <p class="text-eerie">
+          <strong class="text-flamingo">ES:</strong> Usamos <strong>«se» + verbo en 3.ª persona singular</strong> para hablar de acciones de forma general, sin mencionar quién exactamente realiza la acción (porque no importa o se refiere a la gente en general).
+        </p>
+        <p class="text-eerie/75 italic">
+          <strong class="not-italic text-flamingo">EN:</strong> We use <strong>“se” + 3rd person singular verb</strong> to talk about actions in a general way, without specifying who does the action (equivalent to <em>“people...”</em>, <em>“you...”</em>, <em>“one...”</em>, or a general passive voice in English).
+        </p>
+        <div class="pt-1">
+          <span class="inline-block bg-softpink text-eerie font-bold text-xs sm:text-sm px-3.5 py-1.5 rounded-xl border border-lightpink">
+            Fórmula: <span class="text-flamingo">se</span> + verbo (él/ella) → <em>se habla, se gana, se puede...</em>
+          </span>
+        </div>
+      </div>
+
+      <!-- Citas exactas del video -->
+      <div class="space-y-3">
+        <h3 class="font-heading text-lg sm:text-xl font-bold text-eerie">
+          Ejemplos en la entrevista <span class="text-flamingo">/ Examples in the interview:</span>
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <!-- Cita 1 -->
+          <div class="bg-white border border-lightpink rounded-2xl p-4 space-y-1.5">
+            <span class="inline-block text-xs font-bold bg-flamingo text-white px-2.5 py-0.5 rounded-full">Parte 1</span>
+            <p class="font-bold text-eerie text-base">«...cada vez que <span class="text-flamingo underline decoration-2">se habla</span> de Valencia...»</p>
+            <p class="text-sm text-eerie/75 italic">Every time people talk about Valencia...</p>
+          </div>
+
+          <!-- Cita 2 -->
+          <div class="bg-white border border-lightpink rounded-2xl p-4 space-y-1.5">
+            <span class="inline-block text-xs font-bold bg-flamingo text-white px-2.5 py-0.5 rounded-full">Parte 4</span>
+            <p class="font-bold text-eerie text-base">«¿<span class="text-flamingo underline decoration-2">Se puede</span> vivir bien en Valencia...?»</p>
+            <p class="text-sm text-eerie/75 italic">Can one / people live well in Valencia...?</p>
+          </div>
+
+          <!-- Cita 3 -->
+          <div class="bg-white border border-lightpink rounded-2xl p-4 space-y-1.5">
+            <span class="inline-block text-xs font-bold bg-flamingo text-white px-2.5 py-0.5 rounded-full">Parte 4</span>
+            <p class="font-bold text-eerie text-base">«...cuánto <span class="text-flamingo underline decoration-2">se gana</span> aproximadamente...»</p>
+            <p class="text-sm text-eerie/75 italic">...how much people earn approximately...</p>
+          </div>
+
+          <!-- Cita 4 -->
+          <div class="bg-white border border-lightpink rounded-2xl p-4 space-y-1.5">
+            <span class="inline-block text-xs font-bold bg-flamingo text-white px-2.5 py-0.5 rounded-full">Parte 8</span>
+            <p class="font-bold text-eerie text-base">«...<span class="text-flamingo underline decoration-2">se pone</span> todo al precio del país del que vienen...»</p>
+            <p class="text-sm text-eerie/75 italic">...everything gets priced / set at the price of the country they come from...</p>
+          </div>
+
+          <!-- Cita 5 -->
+          <div class="bg-white border border-lightpink rounded-2xl p-4 space-y-1.5 md:col-span-2">
+            <span class="inline-block text-xs font-bold bg-flamingo text-white px-2.5 py-0.5 rounded-full">Parte 8</span>
+            <p class="font-bold text-eerie text-base">«...a mí <span class="text-flamingo underline decoration-2">se me sube</span> y me empeora las condiciones vitales.»</p>
+            <p class="text-sm text-eerie/75 italic">...prices go up on me / things get raised for me and worsen my living conditions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. SECCIÓN GRAMATICAL 2: EL USO DE «LO» NEUTRO ==================== -->
+    <section aria-labelledby="lo-neutro-title" class="bg-white border-2 border-flamingo rounded-3xl p-6 sm:p-9 shadow-sm space-y-7">
+      <div class="space-y-2">
+        <span class="text-xs font-bold uppercase tracking-widest text-flamingo">Especial para aprender a escuchar • Grammar Deep Dive</span>
+        <h2 id="lo-neutro-title" class="font-heading text-2xl sm:text-3xl font-bold text-eerie">
+          ¿Cuándo usamos «lo»? <span class="text-flamingo">/ Using Neuter “lo”</span>
+        </h2>
+      </div>
+
+      <!-- Explicación clara -->
+      <div class="bg-softpink/65 border border-lightpink rounded-2xl p-5 sm:p-6 space-y-3 text-base sm:text-lg font-medium leading-relaxed">
+        <p class="text-eerie">
+          <strong class="text-flamingo">ES:</strong> El artículo neutro <strong>«lo» nunca acompaña a un sustantivo</strong> (no existe <em>*lo libro</em> ni <em>*lo casa</em>). Lo usamos para referirnos a una <strong>idea, situación, concepto o frase completa</strong>.
+        </p>
+        <p class="text-eerie/75 italic">
+          <strong class="not-italic text-flamingo">EN:</strong> Neuter <strong>“lo” never goes before a noun</strong>. Instead, we use it to refer to an abstract idea, a situation, or an entire clause (usually translated as <em>“what...”</em>, <em>“the thing that...”</em>, or <em>“the [adjective] thing”</em>).
+        </p>
+      </div>
+
+      <!-- Bloques agrupados de ejemplos reales del video -->
+      <div class="space-y-6">
+
+        <!-- Grupo 1: lo que -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="bg-eerie text-white font-heading font-bold text-sm px-3.5 py-1 rounded-full">1. lo que</span>
+            <span class="text-sm sm:text-base font-bold text-eerie">= <em>what / the thing that</em></span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="bg-softpink/35 border border-lightpink rounded-2xl p-4">
+              <span class="text-xs font-bold text-flamingo">Parte 1</span>
+              <p class="font-bold text-eerie mt-0.5">«Valencia ya no es <span class="text-flamingo">lo que</span> era...»</p>
+              <p class="text-sm text-eerie/75 italic">Valencia is no longer what it used to be...</p>
+            </div>
+
+            <div class="bg-softpink/35 border border-lightpink rounded-2xl p-4">
+              <span class="text-xs font-bold text-flamingo">Parte 3</span>
+              <p class="font-bold text-eerie mt-0.5">«...ese punto intermedio es <span class="text-flamingo">lo que</span> hoy queremos conocer.»</p>
+              <p class="text-sm text-eerie/75 italic">...that middle ground is what we want to explore today.</p>
+            </div>
+
+            <div class="bg-softpink/35 border border-lightpink rounded-2xl p-4">
+              <span class="text-xs font-bold text-flamingo">Parte 6</span>
+              <p class="font-bold text-eerie mt-0.5">«...no es <span class="text-flamingo">lo que</span> quiero.»</p>
+              <p class="text-sm text-eerie/75 italic">...it's not what I want.</p>
+            </div>
+
+            <div class="bg-softpink/35 border border-lightpink rounded-2xl p-4">
+              <span class="text-xs font-bold text-flamingo">Parte 6</span>
+              <p class="font-bold text-eerie mt-0.5">«Yo <span class="text-flamingo">lo que</span> quiero es poder vivir...»</p>
+              <p class="text-sm text-eerie/75 italic">What I want is to be able to live...</p>
+            </div>
+
+            <div class="bg-softpink/35 border border-lightpink rounded-2xl p-4">
+              <span class="text-xs font-bold text-flamingo">Parte 8</span>
+              <p class="font-bold text-eerie mt-0.5">«Básicamente eso es <span class="text-flamingo">lo que</span> noto...»</p>
+              <p class="text-sm text-eerie/75 italic">Basically that's what I notice...</p>
+            </div>
+
+            <div class="bg-softpink/35 border border-lightpink rounded-2xl p-4">
+              <span class="text-xs font-bold text-flamingo">Parte 10</span>
+              <p class="font-bold text-eerie mt-0.5">«...<span class="text-flamingo">lo que</span> viene pasando los últimos años...»</p>
+              <p class="text-sm text-eerie/75 italic">...what has been happening over the last few years...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grupo 2: lo de + expresión -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="bg-eerie text-white font-heading font-bold text-sm px-3.5 py-1 rounded-full">2. lo de + expresión</span>
+            <span class="text-sm sm:text-base font-bold text-eerie">= <em>the thing about / the usual thing</em></span>
+          </div>
+
+          <div class="bg-softpink/35 border border-lightpink rounded-2xl p-4">
+            <span class="text-xs font-bold text-flamingo">Parte 10</span>
+            <p class="font-bold text-eerie mt-0.5">«...pasa <span class="text-flamingo">lo de</span> siempre...»</p>
+            <p class="text-sm text-eerie/75 italic">...the usual thing happens...</p>
+          </div>
+        </div>
+
+        <!-- Grupo 3: lo + adjetivo / idea general -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="bg-eerie text-white font-heading font-bold text-sm px-3.5 py-1 rounded-full">3. lo + adjetivo / situación general</span>
+            <span class="text-sm sm:text-base font-bold text-eerie">= <em>the [adjective] thing / the whole thing</em></span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="bg-softpink/35 border border-lightpink rounded-2xl p-4">
+              <span class="text-xs font-bold text-flamingo">Parte 6</span>
+              <p class="font-bold text-eerie mt-0.5">«...es <span class="text-flamingo">lo único</span> que nos han ofrecido.»</p>
+              <p class="text-sm text-eerie/75 italic">...it's the only thing they've offered us.</p>
+            </div>
+
+            <div class="bg-softpink/35 border border-lightpink rounded-2xl p-4">
+              <span class="text-xs font-bold text-flamingo">Parte 9 (en el relato de la entrevistada)</span>
+              <p class="font-bold text-eerie mt-0.5">«...<span class="text-flamingo">lo</span> están haciendo todo enfocado al turismo...»</p>
+              <p class="text-sm text-eerie/75 italic">...they are doing everything / the whole thing focused on tourism...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nota extra: Pronombre de objeto directo -->
+        <div class="bg-eerie text-white rounded-2xl p-5 sm:p-6 space-y-3">
+          <div class="flex items-center gap-2 text-flamingo font-heading font-bold text-base sm:text-lg">
+            <i class="fa-solid fa-lightbulb"></i>
+            <span>Nota extra: No lo confundas con el «lo» de objeto directo (it)</span>
+          </div>
+          <p class="text-sm sm:text-base text-white/90 font-medium leading-relaxed">
+            A veces «lo» va pegado al verbo o antes del verbo para reemplazar algo concreto que ya mencionamos antes (como <em>«it»</em> en inglés):
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+            <div class="bg-white/10 rounded-xl p-3.5 border border-white/15">
+              <span class="text-xs font-bold text-lightpink">Parte 1</span>
+              <p class="font-bold text-white text-sm sm:text-base mt-0.5">«...hemos venido a comprobar<span class="text-flamingo">lo</span>.»</p>
+              <p class="text-xs sm:text-sm text-white/75 italic">We've come to check it out («lo» = lo que dicen de Valencia).</p>
+            </div>
+            <div class="bg-white/10 rounded-xl p-3.5 border border-white/15">
+              <span class="text-xs font-bold text-lightpink">Parte 9</span>
+              <p class="font-bold text-white text-sm sm:text-base mt-0.5">«...nos <span class="text-flamingo">lo</span> están poniendo tan difícil...»</p>
+              <p class="text-xs sm:text-sm text-white/75 italic">They're making it so hard for us («lo» = vivir en Valencia).</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 6. PIE DE PÁGINA / PERFIL DE PREPLY ==================== -->
+    <section aria-label="Reserva una clase en Preply" class="bg-softpink/75 border-2 border-lightpink rounded-3xl p-6 sm:p-9 text-center space-y-5 shadow-sm">
+      <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-white border border-flamingo/40 text-flamingo text-xl shadow-2xs mx-auto">
+        <i class="fa-solid fa-graduation-cap"></i>
+      </div>
+
+      <div class="space-y-1.5 max-w-2xl mx-auto">
+        <h2 class="font-heading text-2xl sm:text-3xl font-bold text-eerie">
+          ¿Listo para nuestra próxima clase de español?
+        </h2>
+        <p class="text-base sm:text-lg font-medium text-eerie/75 italic">
+          Ready for our next Spanish lesson?
+        </p>
+      </div>
+
+      <div class="pt-1">
+        <a
+          href="https://preply.in/MAR%C3%8DA7ES19562803102?ts=17959218"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-flamingo hover:bg-lightpink text-white hover:text-eerie font-heading font-bold text-base sm:text-lg shadow-md transition-all">
+          <span>Reserva una clase en Preply / Book a lesson on Preply</span>
+          <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+        </a>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs sm:text-sm font-semibold text-eerie/55 pb-4">
+      Entrenamiento Auditivo • Español de España
+    </footer>
+
+  </main>
+
+  <script>
+    // Datos exactos de las 10 partes del carrusel
+    const partsData = [
+      {
+        part: 1,
+        subtitle: 'La premisa de Valencia',
+        vocab: [
+          { es: 'hace años', en: 'years ago' },
+          { es: 'calidad de vida', en: 'quality of life' },
+          { es: 'precios razonables', en: 'reasonable prices' },
+          { es: 'últimamente', en: 'lately' },
+          { es: 'cada vez que', en: 'every time that' },
+          { es: 'se habla de', en: 'people talk about' },
+          { es: 'sale la misma frase', en: 'the same phrase comes up' },
+          { es: 'ya no', en: 'no longer' },
+          { es: 'lo que', en: 'what' },
+          { es: 'así que', en: 'so' },
+          { es: 'hemos venido a comprobarlo', en: "we've come to check it out" },
+        ],
+        text: 'Estamos en Valencia, una ciudad que hace años la gente describía como calidad de vida y precios razonables, pero últimamente cada vez que se habla de Valencia sale la misma frase.\n\nValencia ya no es lo que era, así que hoy hemos venido a comprobarlo.',
+        mezclas: ['quehaceaños', 'peroúltimamente', 'Sehabla', 'yanoes', 'Queera', 'Hoyhemos', 'venidoa'],
+      },
+      {
+        part: 2,
+        subtitle: 'Crecimiento rápido',
+        vocab: [
+          { es: 'ha tenido', en: 'has had' },
+          { es: 'un crecimiento', en: 'growth' },
+          { es: 'muy elevado y muy rápido', en: 'very high and very fast' },
+          { es: 'la población', en: 'the population' },
+          { es: 'la inversión', en: 'investment' },
+          { es: 'el turismo', en: 'tourism' },
+          { es: 'gente de fuera', en: 'people from outside' },
+          { es: 'quedarse', en: 'to stay' },
+        ],
+        text: 'En los últimos años la Comunidad Valenciana ha tenido un crecimiento muy elevado y muy rápido.\n\nMás población, más inversión, más turismo y en general más gente de fuera que viene a quedarse.',
+        mezclas: ['En losúltimosaños', 'Valencianaha tenidoun', 'muy elevado y', 'Másinversión', 'yen general', 'vienea quedarse'],
+      },
+      {
+        part: 3,
+        subtitle: 'El punto intermedio',
+        vocab: [
+          { es: 'el mismo ritmo', en: 'the same pace' },
+          { es: 'la presión', en: 'the pressure' },
+          { es: 'la vivienda', en: 'housing' },
+          { es: 'por eso', en: "that's why" },
+          { es: 'la ciudad barata', en: 'the cheap city' },
+          { es: 'muchos recuerdan', en: 'many remember' },
+          { es: 'tampoco - ni', en: 'neither - nor' },
+          { es: 'es lo que hoy', en: 'is what today' },
+        ],
+        text: 'Y la ciudad de Valencia no ha crecido al mismo ritmo que la presión de la vivienda.\n\nPor eso hoy Valencia está en un punto muy interesante. Ya no es la ciudad barata que muchos recuerdan, pero tampoco es Madrid ni es Barcelona.\n\nEstá justamente en medio y ese punto intermedio es lo que hoy queremos conocer.',
+        mezclas: ['noha crecidoal mismo', 'tampoco es Madrid nies Barcelona'],
+      },
+      {
+        part: 4,
+        subtitle: 'Las cuatro preguntas',
+        vocab: [
+          { es: 'concreta', en: 'specific' },
+          { es: 'Se puede vivir bien', en: 'Can you live well' },
+          { es: 'el sueldo', en: 'the salary' },
+          { es: 'A qué se dedica la gente', en: 'What people do for a living' },
+          { es: 'cuánto se gana', en: 'how much people earn' },
+          { es: 'el alquiler', en: 'the rent' },
+          { es: 'la hipoteca', en: 'the mortgage' },
+        ],
+        text: 'Hoy vamos a responder una pregunta muy concreta. ¿Se puede vivir bien en Valencia teniendo un sueldo completamente normal?\n\nY para hacerlo vamos a preguntar cuatro cosas, ¿no? A qué se dedica la gente, cuánto se gana aproximadamente, cuánto paga de alquiler o de hipoteca y si comprar aquí una vivienda es algo realista o de ciencia ficción.',
+        mezclas: ['vamosa preguntar', 'si comprar aquíuna vivienda es'],
+      },
+      {
+        part: 5,
+        subtitle: '¿A qué te dedicas y cuánto pagas?',
+        vocab: [
+          { es: '¿A qué te dedicas?', en: 'What do you do for work?' },
+          { es: 'un piso', en: 'an apartment / flat (in Spain)' },
+          { es: 'la suerte', en: 'luck' },
+          { es: 'me han hecho el favor', en: 'they did me the favor' },
+          { es: 'o sea', en: 'I mean' },
+          { es: 'alguien', en: 'someone' },
+          { es: 'mil (1000) y pico', en: 'a bit over 1,000' },
+        ],
+        text: '¿A qué te dedicas?\n- Soy psicóloga.\n\n¿Cuánto pagas tú por tu alquiler?\n- 700 €. Es un piso completo porque tengo la suerte de que me han hecho el favor de un piso completo 700 €. O sea, si no conoces a alguien es imposible que te cueste menos de pues un piso 1000 y pico.',
+        mezclas: ['Esun piso', 'me hanhechoel favor', 'si no conocesaalguien esimposible', 'puesun piso'],
+      },
+      {
+        part: 6,
+        subtitle: 'Vivir y no sobrevivir',
+        vocab: [
+          { es: 'en sí', en: 'in itself' },
+          { es: 'aunque', en: 'even though' },
+          { es: 'dentro de la norma', en: 'within the norm' },
+          { es: 'caro', en: 'expensive' },
+          { es: 'el salario', en: 'the salary' },
+          { es: 'pedir', en: 'to apply for' },
+          { es: 'la ayuda', en: 'the aid / subsidy' },
+          { es: 'nos han ofrecido', en: 'they have offered us' },
+          { es: 'no es lo que quiero', en: "it's not what I want" },
+          { es: 'yo lo que quiero es', en: 'what I want is' },
+          { es: 'sobrevivir', en: 'to survive' },
+        ],
+        text: '¿Ya pagar en sí 700 € por un piso aunque dentro de la norma está bien, es caro, ¿no?\n- Correcto. O sea, es la mitad de mi salario. Ahora voy a pedir la ayuda de alquiler porque es lo único que nos han ofrecido.\n\nEntonces a mí que me den ayuda al alquiler no es lo que quiero. Yo lo que quiero es poder vivir y no sobrevivir.',
+        mezclas: ['Ahora voya pedir', 'noes lo que quiero'],
+      },
+      {
+        part: 7,
+        subtitle: 'Los cambios en los últimos años',
+        vocab: [
+          { es: 'los cambios', en: 'the changes' },
+          { es: 'habéis notado', en: 'you (plural, Spain) have noticed' },
+          { es: 'respecto', en: 'regarding' },
+          { es: 'nos han hablado', en: 'they have told us about' },
+          { es: 'el tema', en: 'the topic' },
+          { es: '¿Cómo lo ves tú?', en: 'How do you see it?' },
+        ],
+        text: '¿Cuáles son los cambios que habéis notado en los últimos años aquí en Valencia respecto a esto, no? Nos han hablado del tema turismo, del tema tal. ¿Cómo lo ves tú?',
+        mezclas: ['Cuálesson', 'Quehabéis', 'en losúltimosaños'],
+      },
+      {
+        part: 8,
+        subtitle: 'Turismo y nómadas digitales',
+        vocab: [
+          { es: 'el gran problema', en: 'the big problem' },
+          { es: 'pues', en: 'well / so' },
+          { es: 'me empeora', en: 'it worsens for me' },
+          { es: 'las condiciones vitales', en: 'living conditions' },
+          { es: 'eso es lo que noto', en: "that's what I notice" },
+          { es: 'estoy peor que hace unos años', en: "I'm worse off than a few years ago" },
+          { es: 'gastar', en: 'to spend' },
+        ],
+        text: '- Veo que el gran problema es el turismo y pues que los turistas no vienen y se van, sino que vienen para ser nómadas digitales, se pone todo al precio del país del que vienen y a mí se me sube y me empeora las condiciones vitales. Básicamente eso es lo que noto, que estoy peor que hace unos años porque no puedo gastar dinero en mí, tengo que gastar dinero en sobrevivir, constantemente.',
+        mezclas: ['esoes lo que noto', 'queestoy peor quehaceunosaños'],
+      },
+      {
+        part: 9,
+        subtitle: '¿Merece la pena vivir en Valencia?',
+        vocab: [
+          { es: 'merece la pena', en: "it's worth it" },
+          { es: 'se la están cargando en cierto sentido', en: "they're ruining it in a way" },
+          { es: 'lo están haciendo todo enfocado al turismo', en: "they're making everything focused on tourism" },
+          { es: 'No es que no merezca la pena', en: "It's not that it isn't worth it" },
+          { es: 'nos lo están poniendo tan difícil', en: "they're making it so hard for us" },
+          { es: 'nos están tirando', en: "they're pushing us out" },
+        ],
+        text: '¿Tú crees que merece la pena vivir en Valencia al día de hoy?\n- Valencia para mí es una ciudad preciosa. Creo que se la están cargando en cierto sentido porque lo están haciendo todo enfocado al turismo y no a los locales, pero es imposible. No es que no merezca la pena, es que nos lo están poniendo tan difícil que nos están tirando.',
+        mezclas: ['Viviren', 'Peroesimposible', 'nosestán'],
+      },
+      {
+        part: 10,
+        subtitle: 'La clave final',
+        vocab: [
+          { es: 'la clave', en: 'the key' },
+          { es: 'El problema', en: 'The problem' },
+          { es: 'se haya convertido', en: 'has become' },
+          { es: 'se ha vuelto deseada', en: 'has become desirable' },
+          { es: 'pasa lo de siempre', en: 'the usual thing happens' },
+          { es: 'lo que viene pasando', en: 'what has been happening' },
+        ],
+        text: 'Y aquí está la clave. El problema no es que Valencia se haya convertido en una mala ciudad. El problema es que se ha vuelto deseada. Y cuando una ciudad se vuelve deseada pasa lo de siempre y lo que viene pasando los últimos años, sobre todo en España, que los precios suben más alto que los sueldos.',
+        mezclas: ['Enuna', 'Sehavuelto', 'Losúltimosaños'],
+      },
+    ];
+
+    let currentPartIndex = 0;
+    let transcriptVisible = true;
+
+    function renderDots() {
+      const dotsContainer = document.getElementById('carouselDots');
+      dotsContainer.innerHTML = partsData.map((item, idx) => {
+        const isActive = idx === currentPartIndex;
+        return `
+          <button
+            type="button"
+            onclick="goToPart(${idx})"
+            aria-label="Ir a Parte ${item.part}"
+            aria-selected="${isActive}"
+            class="h-2.5 rounded-full transition-all cursor-pointer ${
+              isActive
+                ? 'w-7 bg-flamingo'
+                : 'w-2.5 bg-lightpink hover:bg-flamingo/60'
+            }">
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderCurrentPart() {
+      const item = partsData[currentPartIndex];
+      const stage = document.getElementById('slideStage');
+
+      // Actualizar encabezado y progreso
+      document.getElementById('partBadge').textContent = `Parte ${item.part} de ${partsData.length}`;
+      document.getElementById('partSubtitle').textContent = item.subtitle;
+      document.getElementById('carouselProgressBar').style.width = `${((currentPartIndex + 1) / partsData.length) * 100}%`;
+
+      document.getElementById('prevPartBtn').disabled = currentPartIndex === 0;
+      document.getElementById('nextPartBtn').disabled = currentPartIndex === partsData.length - 1;
+
+      // Renderizar píldoras de vocabulario
+      const vocabHtml = item.vocab.map((v) => `
+        <div class="bg-softpink/70 border border-lightpink rounded-xl px-3.5 py-2 flex flex-wrap items-baseline justify-between gap-2">
+          <span class="font-bold text-eerie text-sm sm:text-base">${v.es}</span>
+          <span class="text-xs sm:text-sm font-semibold text-flamingo">${v.en}</span>
+        </div>
+      `).join('');
+
+      // Formatear párrafos de transcripción
+      const paragraphsHtml = item.text.split('\n\n').map((p) => {
+        const lines = p.split('\n').map((line) => `<p class="leading-relaxed">${line}</p>`).join('');
+        return `<div class="space-y-1.5">${lines}</div>`;
+      }).join('');
+
+      // Renderizar píldoras de mezclas (habla conectada)
+      const mezclasHtml = item.mezclas.map((m, idx) => {
+        const isDark = idx % 2 === 1;
+        return `
+          <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full font-heading font-bold text-sm sm:text-base shadow-2xs ${
+            isDark
+              ? 'bg-eerie text-lightpink'
+              : 'bg-flamingo text-white'
+          }">
+            <i class="fa-solid fa-link text-xs opacity-80"></i>
+            <span>${m}</span>
+          </span>
+        `;
+      }).join('');
+
+      stage.innerHTML = `
+        <div class="slide-animate space-y-6">
+          <!-- Sub-bloque A: Vocabulario clave -->
+          <div class="space-y-3">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-lightpink text-eerie flex items-center justify-center text-xs font-bold">
+                <i class="fa-solid fa-book-open"></i>
+              </span>
+              <h3 class="font-heading text-lg sm:text-xl font-bold text-eerie">
+                Vocabulario clave <span class="text-flamingo">/ Key Vocabulary</span>
+              </h3>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              ${vocabHtml}
+            </div>
+          </div>
+
+          <!-- Sub-bloque B: Transcripción exacta -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-flamingo text-white flex items-center justify-center text-xs font-bold">
+                  <i class="fa-solid fa-quote-left"></i>
+                </span>
+                <h3 class="font-heading text-lg sm:text-xl font-bold text-eerie">
+                  Transcripción <span class="text-flamingo">/ Transcript</span>
+                </h3>
+              </div>
+              ${!transcriptVisible ? `
+                <button type="button" onclick="toggleTranscriptVisibility()" class="text-xs font-bold text-flamingo hover:underline cursor-pointer">
+                  Mostrar texto / Show text
+                </button>
+              ` : ''}
+            </div>
+
+            <div
+              onclick="${!transcriptVisible ? 'toggleTranscriptVisibility()' : ''}"
+              class="bg-softpink/45 border-2 border-lightpink rounded-2xl p-5 sm:p-6 text-base sm:text-lg font-semibold text-eerie space-y-3 ${
+                transcriptVisible ? 'transcript-visible' : 'transcript-hidden cursor-pointer'
+              }">
+              ${paragraphsHtml}
+            </div>
+          </div>
+
+          <!-- Sub-bloque C: Mezclas / Habla conectada -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-eerie text-lightpink flex items-center justify-center text-xs font-bold">
+                  <i class="fa-solid fa-wave-square"></i>
+                </span>
+                <h3 class="font-heading text-lg sm:text-xl font-bold text-eerie">
+                  Mezclas y ritmo real <span class="text-flamingo">/ Connected Speech</span>
+                </h3>
+              </div>
+              <span class="text-xs font-semibold text-eerie/65">
+                Repite en voz alta uniendo los sonidos / Repeat aloud linking sounds
+              </span>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5 pt-0.5">
+              ${mezclasHtml}
+            </div>
+          </div>
+        </div>
+      `;
+
+      renderDots();
+    }
+
+    function prevPart() {
+      if (currentPartIndex > 0) {
+        currentPartIndex--;
+        renderCurrentPart();
+      }
+    }
+
+    function nextPart() {
+      if (currentPartIndex < partsData.length - 1) {
+        currentPartIndex++;
+        renderCurrentPart();
+      }
+    }
+
+    function goToPart(index) {
+      if (index >= 0 && index < partsData.length) {
+        currentPartIndex = index;
+        renderCurrentPart();
+      }
+    }
+
+    function toggleTranscriptVisibility() {
+      transcriptVisible = !transcriptVisible;
+      const icon = document.getElementById('toggleTranscriptIcon');
+      const label = document.getElementById('toggleTranscriptLabel');
+
+      if (transcriptVisible) {
+        icon.className = 'fa-solid fa-eye-slash text-flamingo';
+        label.textContent = 'Ocultar transcripción (solo oído) / Hide transcript';
+      } else {
+        icon.className = 'fa-solid fa-eye text-flamingo';
+        label.textContent = 'Mostrar transcripción / Show transcript';
+      }
+
+      renderCurrentPart();
+    }
+
+    // Navegación por teclado (flechas izquierda/derecha)
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.key === 'ArrowRight') {
+        nextPart();
+      } else if (e.key === 'ArrowLeft') {
+        prevPart();
+      }
+    });
+
+    // Soporte táctil (Swipe horizontal sobre el carrusel)
+    let touchStartX = 0;
+    const stageEl = document.getElementById('slideStage');
+    stageEl.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    stageEl.addEventListener('touchend', (e) => {
+      const diff = touchStartX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) > 55) {
+        if (diff > 0) nextPart();
+        else prevPart();
+      }
+    }, { passive: true });
+
+    // Inicializar vista
+    renderCurrentPart();
+  </script>
+</body>
+</html>
