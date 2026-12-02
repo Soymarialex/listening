@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Tarea de Escucha Real! ¿Vivir solo o acompañado?</title>
+
+  <!-- Google Fonts: Fredoka & Quicksand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            flamingo: '#FF79AC',
+            lightpink: '#FFB3D1',
+            softpink: '#FFF5F9',
+            eerie: '#121118',
+          },
+          fontFamily: {
+            heading: ['Fredoka', 'sans-serif'],
+            sans: ['Quicksand', 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 10px 25px -5px rgba(255, 121, 172, 0.14), 0 4px 10px -2px rgba(18, 17, 24, 0.05)',
+            pill: '0 4px 12px rgba(255, 121, 172, 0.25)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: #FFF5F9;
+      color: #121118;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Contenedor responsivo 16:9 para YouTube */
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 1.5rem;
+      border: 2px solid #FFB3D1;
+      background-color: #121118;
+      box-shadow: 0 12px 30px -8px rgba(255, 121, 172, 0.3);
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Barra de desplazamiento personalizada */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #FFB3D1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #FF79AC;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-flamingo selection:text-white">
+
+  <!-- Barra de navegación rápida -->
+  <nav class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-lightpink/70">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-full bg-flamingo text-white flex items-center justify-center font-heading font-bold text-sm shadow-pill">
+          ES
+        </span>
+        <span class="font-heading font-semibold text-eerie text-sm sm:text-base">
+          Tarea • Convivencia en Barcelona
+        </span>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-bold">
+        <a href="#seccion-video" class="px-3 py-1.5 rounded-full bg-softpink text-eerie hover:bg-flamingo hover:text-white transition">
+          1. Video
+        </a>
+        <a href="#seccion-vocabulario" class="px-3 py-1.5 rounded-full bg-softpink text-eerie hover:bg-flamingo hover:text-white transition">
+          2. Vocabulario
+        </a>
+        <a href="#seccion-ej1" class="px-3 py-1.5 rounded-full bg-softpink text-eerie hover:bg-flamingo hover:text-white transition">
+          3. Test
+        </a>
+        <a href="#seccion-ej2" class="px-3 py-1.5 rounded-full bg-softpink text-eerie hover:bg-flamingo hover:text-white transition">
+          4. Frases
+        </a>
+        <a href="#seccion-ej3" class="px-3 py-1.5 rounded-full bg-softpink text-eerie hover:bg-flamingo hover:text-white transition">
+          5. Tu turno
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenedor principal -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-12 sm:space-y-16">
+
+    <!-- ==================== ENCABEZADO / BANNER ==================== -->
+    <header class="bg-white rounded-3xl border-2 border-lightpink p-6 sm:p-10 shadow-card text-center relative overflow-hidden">
+      <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-lightpink/25 pointer-events-none"></div>
+      <div class="absolute -bottom-14 -left-14 w-44 h-44 rounded-full bg-flamingo/10 pointer-events-none"></div>
+
+      <div class="relative z-10 space-y-4">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-softpink border border-lightpink text-flamingo font-heading font-semibold text-xs sm:text-sm tracking-wide">
+          <i class="fa-solid fa-headphones"></i>
+          Easy Spanish 304 • Barcelona (Sants &amp; Gràcia)
+        </span>
+
+        <h1 class="text-3xl sm:text-5xl font-heading font-bold text-eerie leading-tight">
+          ¡Tarea de Escucha Real! ¿Vivir solo o acompañado?
+        </h1>
+        <p class="text-lg sm:text-2xl font-heading font-semibold text-flamingo">
+          Living Alone vs. With Others
+        </p>
+
+        <p class="text-sm sm:text-base font-semibold text-eerie/75 max-w-2xl mx-auto leading-relaxed">
+          Mira la entrevista en las calles de Barcelona, explora las expresiones reales del español de España y completa los ejercicios antes de nuestra próxima clase.
+          <span class="block text-xs sm:text-sm text-eerie/60 italic mt-1">
+            Watch the street interview in Barcelona, review the real Spanish expressions, and complete the exercises before our next class.
+          </span>
+        </p>
+      </div>
+    </header>
+
+    <!-- ==================== SECCIÓN 1: VIDEO DE LA ENTREVISTA ==================== -->
+    <section id="seccion-video" class="space-y-5 scroll-mt-20">
+      <div>
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-flamingo mb-1">
+          Sección 1 • Comprensión auditiva
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-heading font-bold text-eerie">
+          Video de la entrevista
+        </h2>
+        <p class="text-sm sm:text-base text-eerie/80 font-medium mt-1">
+          Escucha con atención cómo hablan diferentes personas en Barcelona sobre la convivencia, el espacio personal y las ventajas de vivir solo o acompañado.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-lightpink p-4 sm:p-6 shadow-card space-y-4">
+        <div class="max-w-3xl mx-auto w-full space-y-3">
+          <div class="video-wrapper">
+            <iframe
+              src="https://www.youtube.com/embed/_-nNx99qK4A?rel=0"
+              title="Easy Spanish 304 - ¿Es mejor vivir solo? Convivencia en Barcelona"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-semibold text-eerie/75 pt-1">
+            <span>¿Prefieres verlo en otra pestaña? / Prefer watching in another tab?</span>
+            <a
+              href="https://www.youtube.com/watch?v=_-nNx99qK4A"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-flamingo hover:underline font-bold">
+              <span>Abrir en YouTube / Open on YouTube</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN 2: VOCABULARIO Y EXPRESIONES CLAVE ==================== -->
+    <section id="seccion-vocabulario" class="space-y-6 scroll-mt-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-flamingo mb-1">
+            Sección 2 • Léxico auténtico
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-heading font-bold text-eerie">
+            Vocabulario y expresiones clave de la calle (Barcelona)
+          </h2>
+          <p class="text-sm text-eerie/75 font-medium mt-1">
+            16 expresiones naturales que aparecen en la entrevista con contexto real y traducción.
+          </p>
+        </div>
+
+        <button
+          id="toggle-english-btn"
+          type="button"
+          class="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-eerie text-white hover:bg-flamingo font-bold text-xs sm:text-sm transition shadow-sm">
+          <i id="toggle-english-icon" class="fa-solid fa-eye-slash"></i>
+          <span id="toggle-english-label">Modo práctica / Ocultar inglés</span>
+        </button>
+      </div>
+
+      <!-- Buscador y filtros por categoría -->
+      <div class="bg-white rounded-3xl border border-lightpink p-4 sm:p-5 shadow-card space-y-4">
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-flamingo"></i>
+          <input
+            id="vocab-search"
+            type="text"
+            placeholder="Buscar expresión en español, inglés o ejemplo..."
+            class="w-full pl-11 pr-4 py-3 rounded-2xl bg-softpink/70 border border-lightpink focus:outline-none focus:border-flamingo focus:bg-white text-sm sm:text-base font-semibold text-eerie placeholder:text-eerie/45 transition"
+          />
+        </div>
+
+        <div id="vocab-filters" class="flex flex-wrap items-center gap-2">
+          <!-- Categorías generadas con JS -->
+        </div>
+      </div>
+
+      <!-- Cuadrícula de tarjetas -->
+      <div id="vocab-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Generado con JS -->
+      </div>
+
+      <!-- Mensaje cuando no hay coincidencias -->
+      <div id="vocab-empty" class="hidden bg-white rounded-3xl border border-lightpink p-8 text-center space-y-2">
+        <i class="fa-regular fa-face-smile-beam text-3xl text-flamingo"></i>
+        <p class="font-heading font-semibold text-lg text-eerie">No encontramos esa expresión</p>
+        <p class="text-sm text-eerie/70">Prueba con otra palabra o selecciona la categoría «Todos».</p>
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN 3: EJERCICIO 1 (SELECCIÓN MÚLTIPLE) ==================== -->
+    <section id="seccion-ej1" class="space-y-6 scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-flamingo mb-1">
+            Sección 3 • Comprensión auditiva
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-heading font-bold text-eerie">
+            Ejercicio 1: Selección múltiple
+          </h2>
+          <p class="text-sm text-eerie/75 font-medium mt-1">
+            Elige la respuesta correcta según lo que cuentan los entrevistados en Barcelona.
+          </p>
+        </div>
+
+        <div id="mc-score-badge" class="self-start sm:self-auto px-4 py-2 rounded-full bg-white border border-lightpink text-eerie font-heading font-bold text-xs sm:text-sm shadow-sm">
+          Aciertos: <span id="mc-score" class="text-flamingo">0</span> / 6
+        </div>
+      </div>
+
+      <div id="mc-container" class="space-y-4">
+        <!-- Generado con JS -->
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN 4: EJERCICIO 2 (COMPLETA LAS FRASES) ==================== -->
+    <section id="seccion-ej2" class="space-y-6 scroll-mt-20">
+      <div>
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-flamingo mb-1">
+          Sección 4 • Vocabulario en contexto
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-heading font-bold text-eerie">
+          Ejercicio 2: Completa las frases con expresiones reales del video
+        </h2>
+        <p class="text-sm text-eerie/75 font-medium mt-1">
+          Escribe la expresión que falta (no te preocupes por mayúsculas o tildes; pulsa <kbd class="px-1.5 py-0.5 bg-white border border-lightpink rounded text-xs">Enter</kbd> para pasar al siguiente espacio).
+        </p>
+      </div>
+
+      <!-- Banco de palabras -->
+      <div class="bg-white rounded-3xl border border-lightpink p-4 sm:p-5 shadow-card space-y-3">
+        <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-flamingo">
+          <i class="fa-solid fa-puzzle-piece"></i>
+          <span>Banco de expresiones / Word bank:</span>
+        </div>
+        <div id="word-bank" class="flex flex-wrap gap-2">
+          <!-- Generado con JS -->
+        </div>
+      </div>
+
+      <!-- Lista de 6 frases -->
+      <div class="bg-white rounded-3xl border border-lightpink p-5 sm:p-7 shadow-card space-y-5">
+        <div id="fill-container" class="space-y-4">
+          <!-- Generado con JS -->
+        </div>
+
+        <div class="pt-4 border-t border-softpink flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button
+              id="check-fill-btn"
+              type="button"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-flamingo hover:bg-eerie text-white font-heading font-bold text-sm sm:text-base shadow-pill transition">
+              <i class="fa-solid fa-check-double"></i>
+              <span>Comprobar respuestas</span>
+            </button>
+
+            <button
+              id="show-fill-btn"
+              type="button"
+              class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-softpink border border-lightpink hover:border-flamingo text-eerie font-bold text-xs sm:text-sm transition">
+              <i class="fa-solid fa-wand-magic-sparkles text-flamingo"></i>
+              <span>Mostrar solución</span>
+            </button>
+
+            <button
+              id="reset-fill-btn"
+              type="button"
+              class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-white border border-lightpink hover:border-flamingo text-eerie/75 font-bold text-xs sm:text-sm transition">
+              <i class="fa-solid fa-rotate-left"></i>
+              <span>Reiniciar</span>
+            </button>
+          </div>
+
+          <div id="fill-feedback-summary" class="text-sm font-bold text-eerie/80"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN 5: EJERCICIO 3 (MINI-PRODUCCIÓN ESCRITA) ==================== -->
+    <section id="seccion-ej3" class="space-y-6 scroll-mt-20">
+      <div>
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-flamingo mb-1">
+          Sección 5 • Preparación para la clase
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-heading font-bold text-eerie">
+          Ejercicio 3: Tu turno / Mini-producción escrita
+        </h2>
+        <p class="text-sm text-eerie/75 font-medium mt-1">
+          Escribe 2 o 3 frases en cada tarjeta usando el vocabulario nuevo. Al terminar, copia tus respuestas con el botón y envíamelas para revisarlas juntos en nuestra próxima clase.
+        </p>
+      </div>
+
+      <div id="writing-prompts-container" class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+        <!-- Generado con JS -->
+      </div>
+
+      <!-- Botón de copiar al portapapeles + confirmación -->
+      <div class="bg-white rounded-3xl border border-lightpink p-5 shadow-card flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="text-center sm:text-left">
+          <p class="font-heading font-bold text-base sm:text-lg text-eerie">
+            ¿Ya escribiste tus ideas? / Finished writing your ideas?
+          </p>
+          <p class="text-xs sm:text-sm text-eerie/70 font-medium">
+            Copia todo en un clic y pégalo en el chat para comentarlo en clase.
+          </p>
+        </div>
+
+        <button
+          id="copy-answers-btn"
+          type="button"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-flamingo hover:bg-eerie text-white font-heading font-bold text-sm sm:text-base shadow-pill transition shrink-0">
+          <i class="fa-regular fa-copy"></i>
+          <span>Copiar mis respuestas / Copy my answers</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== PIE DE PÁGINA / PERFIL DE PREPLY ==================== -->
+    <section aria-label="Reserva una clase en Preply" class="bg-softpink/75 border-2 border-lightpink rounded-3xl p-6 sm:p-9 text-center space-y-5 shadow-sm">
+      <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-white border border-flamingo/40 text-flamingo text-xl shadow-2xs mx-auto">
+        <i class="fa-solid fa-graduation-cap"></i>
+      </div>
+
+      <div class="space-y-1.5 max-w-2xl mx-auto">
+        <h2 class="font-heading text-2xl sm:text-3xl font-bold text-eerie">
+          ¿Listo para nuestra próxima clase de español?
+        </h2>
+        <p class="text-base sm:text-lg font-medium text-eerie/75 italic">
+          Ready for our next Spanish lesson?
+        </p>
+      </div>
+
+      <div class="pt-1">
+        <a
+          href="https://preply.in/MAR%C3%8DA7ES19562803102?ts=17959218"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-flamingo hover:bg-lightpink text-white hover:text-eerie font-heading font-bold text-base sm:text-lg shadow-md transition-all">
+          <span>Reserva una clase en Preply / Book a lesson on Preply</span>
+          <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast de confirmación de copiado -->
+  <div
+    id="copy-toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-5 py-3.5 rounded-2xl bg-eerie text-white font-bold text-sm shadow-lg border border-flamingo">
+    <i class="fa-solid fa-circle-check text-flamingo text-base"></i>
+    <span id="copy-toast-text">¡Respuestas copiadas al portapapeles!</span>
+  </div>
+
+  <!-- Pie discreto -->
+  <footer class="max-w-5xl mx-auto px-4 sm:px-6 pb-10 pt-2 text-center text-xs sm:text-sm text-eerie/60 font-semibold">
+    Clase de español con María • Easy Spanish 304: Convivencia en Barcelona
+  </footer>
+
+  <!-- Lógica interactiva -->
+  <script>
+    // =========================================================================
+    // UTILIDAD: NORMALIZAR TEXTO (TOLERANCIA A TILDES Y MAYÚSCULAS)
+    // =========================================================================
+    function normalizeText(str) {
+      return str
+        .toLowerCase()
+        .trim()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[.,!?¡¿"']/g, '')
+        .replace(/\s+/g, ' ');
+    }
+
+    // =========================================================================
+    // 1. VOCABULARIO Y EXPRESIONES CLAVE (16 ITEMS)
+    // =========================================================================
+    const vocabularyItems = [
+      {
+        term: 'la convivencia',
+        english: 'living together / cohabitation',
+        category: 'Convivencia y casa',
+        example: 'La convivencia en un piso compartido requiere paciencia y comunicación.'
+      },
+      {
+        term: 'compañeros de piso',
+        english: 'flatmates / roommates',
+        category: 'Convivencia y casa',
+        example: 'Vivo con dos compañeros de piso cerca del barrio de Gràcia.'
+      },
+      {
+        term: 'llevarse bien',
+        english: 'to get along well',
+        category: 'Relaciones y rutina',
+        example: 'Nos llevamos muy bien y siempre cenamos juntos los viernes.'
+      },
+      {
+        term: 'ir a su bola',
+        english: "to do one's own thing",
+        category: 'Expresiones coloquiales',
+        example: 'Al principio no los conocía y cada uno iba a su bola.'
+      },
+      {
+        term: 'encargarse de',
+        english: 'to take charge of / be in charge of',
+        category: 'Convivencia y casa',
+        example: 'A veces me encargo de que cenen a la hora o se vayan a dormir cuando les toca.'
+      },
+      {
+        term: 'darle la vuelta',
+        english: 'to turn something around / look on the bright side',
+        category: 'Expresiones coloquiales',
+        example: 'Soy negativa para algunas cosas, pero para otras trato de darle la vuelta.'
+      },
+      {
+        term: 'pisar el espacio personal',
+        english: 'to step on / invade personal space',
+        category: 'Convivencia y casa',
+        example: 'Es importante respetar los horarios para no pisar el espacio personal del otro.'
+      },
+      {
+        term: 'en plan',
+        english: 'like / sort of (colloquial filler in Spain)',
+        category: 'Expresiones coloquiales',
+        example: 'La limpieza es una batalla de todas las semanas, en plan: «¡venga chicos, hay que limpiar!»'
+      },
+      {
+        term: 'llevarme una amiga / una hermana',
+        english: 'to gain a friend / sister',
+        category: 'Relaciones y rutina',
+        example: 'De este piso siento que me voy a llevar una amiga, casi una hermana.'
+      },
+      {
+        term: 'arropar',
+        english: 'to wrap up / give warmth and emotional support',
+        category: 'Relaciones y rutina',
+        example: 'Tienes ese cariño que te arropa tu familia porque son tus amigas.'
+      },
+      {
+        term: 'no te apetece',
+        english: "you don't feel like it",
+        category: 'Expresiones coloquiales',
+        example: 'Cuando vives solo, si no te apetece limpiar nada, no tiene que hacerlo.'
+      },
+      {
+        term: 'el vínculo',
+        english: 'the bond / connection',
+        category: 'Relaciones y rutina',
+        example: 'Compartir piso puede crear un vínculo muy fuerte con otras personas.'
+      },
+      {
+        term: 'lidiar con',
+        english: 'to deal with / cope with',
+        category: 'Convivencia y casa',
+        example: 'Cuando compartes casa tienes que lidiar con las manías de cada uno.'
+      },
+      {
+        term: 'aficionarse a',
+        english: 'to get into / become fond of a hobby',
+        category: 'Relaciones y rutina',
+        example: 'En casa nos hemos aficionado a jugar juegos de mesa por la noche.'
+      },
+      {
+        term: 'quedarse viendo una peli',
+        english: 'to stay up / stay in watching a movie',
+        category: 'Relaciones y rutina',
+        example: 'Los domingos nos gusta quedarnos viendo una peli en el sofá.'
+      },
+      {
+        term: 'mandas tú / mando yo',
+        english: "you're the boss / I'm in charge",
+        category: 'Expresiones coloquiales',
+        example: 'Si vives solo, en tu casa mandas tú y nadie te dice qué hacer.'
+      }
+    ];
+
+    const categories = [
+      'Todos',
+      'Convivencia y casa',
+      'Expresiones coloquiales',
+      'Relaciones y rutina'
+    ];
+
+    let activeCategory = 'Todos';
+    let searchQuery = '';
+    let hideEnglish = false;
+
+    const vocabFilters = document.getElementById('vocab-filters');
+    const vocabGrid = document.getElementById('vocab-grid');
+    const vocabEmpty = document.getElementById('vocab-empty');
+    const vocabSearch = document.getElementById('vocab-search');
+    const toggleEnglishBtn = document.getElementById('toggle-english-btn');
+    const toggleEnglishIcon = document.getElementById('toggle-english-icon');
+    const toggleEnglishLabel = document.getElementById('toggle-english-label');
+
+    function renderCategoryFilters() {
+      vocabFilters.innerHTML = '';
+      categories.forEach((cat) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isActive = cat === activeCategory;
+        btn.className = isActive
+          ? 'px-3.5 py-1.5 rounded-full bg-flamingo text-white font-bold text-xs sm:text-sm shadow-pill transition'
+          : 'px-3.5 py-1.5 rounded-full bg-softpink border border-lightpink text-eerie font-bold text-xs sm:text-sm hover:border-flamingo hover:text-flamingo transition';
+        btn.textContent = cat;
+        btn.addEventListener('click', () => {
+          activeCategory = cat;
+          renderCategoryFilters();
+          renderVocabCards();
+        });
+        vocabFilters.appendChild(btn);
+      });
+    }
+
+    function renderVocabCards() {
+      const q = normalizeText(searchQuery);
+      const filtered = vocabularyItems.filter((item) => {
+        const matchesCat = activeCategory === 'Todos' || item.category === activeCategory;
+        const matchesSearch =
+          !q ||
+          normalizeText(item.term).includes(q) ||
+          normalizeText(item.english).includes(q) ||
+          normalizeText(item.example).includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      vocabGrid.innerHTML = '';
+
+      if (filtered.length === 0) {
+        vocabEmpty.classList.remove('hidden');
+        return;
+      }
+
+      vocabEmpty.classList.add('hidden');
+
+      filtered.forEach((item) => {
+        const card = document.createElement('article');
+        card.className = 'bg-white rounded-3xl border border-lightpink p-5 shadow-card flex flex-col justify-between gap-3 transition hover:border-flamingo';
+        card.innerHTML = `
+          <div class="space-y-2">
+            <h3 class="font-heading font-bold text-lg text-eerie leading-snug">
+              ${item.term}
+            </h3>
+
+            <div class="${hideEnglish ? 'blur-sm select-none hover:blur-none transition cursor-pointer' : ''} text-sm font-bold text-flamingo">
+              <i class="fa-solid fa-language mr-1 opacity-75"></i>
+              ${item.english}
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-softpink space-y-2">
+            <p class="text-xs sm:text-sm text-eerie/80 font-semibold italic leading-relaxed">
+              «${item.example}»
+            </p>
+            <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-softpink text-eerie/70">
+              ${item.category}
+            </span>
+          </div>
+        `;
+        vocabGrid.appendChild(card);
+      });
+    }
+
+    vocabSearch.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderVocabCards();
+    });
+
+    toggleEnglishBtn.addEventListener('click', () => {
+      hideEnglish = !hideEnglish;
+      toggleEnglishIcon.className = hideEnglish ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash';
+      toggleEnglishLabel.textContent = hideEnglish ? 'Mostrar inglés' : 'Modo práctica / Ocultar inglés';
+      renderVocabCards();
+    });
+
+    // =========================================================================
+    // 2. EJERCICIO 1: SELECCIÓN MÚLTIPLE (6 PREGUNTAS DEL VIDEO)
+    // =========================================================================
+    const multipleChoiceQuestions = [
+      {
+        id: 1,
+        question: '¿En qué barrios de Barcelona graban las entrevistas?',
+        options: [
+          'En El Raval y Barceloneta',
+          'En Sants y Gràcia',
+          'En Eixample y Poblenou'
+        ],
+        correctIndex: 1,
+        explanation: 'Al inicio del video presentan la entrevista desde dos barrios muy conocidos de Barcelona: Sants y Gràcia.'
+      },
+      {
+        id: 2,
+        question: '¿Por qué el chico que vive solo dice que le gusta su situación comparado con su experiencia en India?',
+        options: [
+          'Porque su piso en Barcelona es mucho más grande que su casa en India',
+          'Porque en su casa no hay ningún tipo de ruido, mientras que en India había mucho ruido por la mañana',
+          'Porque ahora vive mucho más cerca de su trabajo'
+        ],
+        correctIndex: 1,
+        explanation: 'Destaca la tranquilidad y el silencio de su piso actual frente al ruido constante que escuchaba por las mañanas en India.'
+      },
+      {
+        id: 3,
+        question: '¿Qué hacen las dos chicas que comparten piso como momento especial juntas?',
+        options: [
+          'Cocinan platos típicos todos los domingos por la mañana',
+          'Salen a correr juntas por el parque antes de trabajar',
+          'Ven series de Netflix juntas y no avanzan si no está la otra'
+        ],
+        correctIndex: 2,
+        explanation: 'Cuentan que tienen series compartidas en Netflix y respetan la regla de no ver el siguiente capítulo sin la otra.'
+      },
+      {
+        id: 4,
+        question: '¿Qué está intentando montar el chico de familia numerosa para unir a todos?',
+        options: [
+          'Una partida de Dragones y Mazmorras / juegos de rol y de mesa',
+          'Un club de lectura los fines de semana',
+          'Un torneo de fútbol entre hermanos'
+        ],
+        correctIndex: 0,
+        explanation: 'Comenta que intenta organizar partidas de Dragones y Mazmorras y juegos de mesa para compartir tiempo en familia.'
+      },
+      {
+        id: 5,
+        question: '¿Cuál es el conflicto semanal que menciona una chica sobre compartir piso?',
+        options: [
+          'El volumen de la música por la noche',
+          'La limpieza: pedir que laven los platos y mantengan limpio el baño',
+          'El reparto de las facturas de internet'
+        ],
+        correctIndex: 1,
+        explanation: 'Explica que la limpieza es una «batalla de todas las semanas» para que todos laven sus platos y cuiden el baño.'
+      },
+      {
+        id: 6,
+        question: 'Según la chica extranjera que ha trabajado en 4 países, ¿qué ventaja tiene vivir sola respecto a la limpieza?',
+        options: [
+          'Que siempre tiene la casa impecable sin esfuerzo',
+          'Que puede contratar a alguien fácilmente',
+          'Que si no le apetece limpiar nada, no tiene que hacerlo'
+        ],
+        correctIndex: 2,
+        explanation: 'Valora la libertad de decidir sus propios tiempos: si un día no le apetece limpiar nada, nadie le reclama.'
+      }
+    ];
+
+    const mcAnswersState = {};
+    const mcContainer = document.getElementById('mc-container');
+    const mcScoreEl = document.getElementById('mc-score');
+
+    function updateMcScore() {
+      let score = 0;
+      multipleChoiceQuestions.forEach((q) => {
+        if (mcAnswersState[q.id] === q.correctIndex) score++;
+      });
+      mcScoreEl.textContent = score;
+    }
+
+    function renderMultipleChoice() {
+      mcContainer.innerHTML = '';
+      multipleChoiceQuestions.forEach((q) => {
+        const selected = mcAnswersState[q.id];
+        const hasAnswered = selected !== undefined;
+        const isCorrect = selected === q.correctIndex;
+
+        const card = document.createElement('article');
+        card.className = 'bg-white rounded-3xl border border-lightpink p-5 sm:p-6 shadow-card space-y-4';
+
+        const optionsHtml = q.options
+          .map((opt, idx) => {
+            let btnClasses =
+              'w-full text-left px-4 py-3 rounded-2xl border font-semibold text-sm sm:text-base transition flex items-center justify-between gap-3 ';
+            let iconHtml = '';
+
+            if (!hasAnswered) {
+              btnClasses += 'bg-softpink/60 border-lightpink text-eerie hover:border-flamingo hover:bg-softpink';
+            } else if (idx === q.correctIndex) {
+              btnClasses += 'bg-emerald-50 border-emerald-400 text-emerald-900 font-bold';
+              iconHtml = '<i class="fa-solid fa-circle-check text-emerald-600 text-lg shrink-0"></i>';
+            } else if (idx === selected && idx !== q.correctIndex) {
+              btnClasses += 'bg-rose-50 border-rose-400 text-rose-900';
+              iconHtml = '<i class="fa-solid fa-circle-xmark text-rose-500 text-lg shrink-0"></i>';
+            } else {
+              btnClasses += 'bg-softpink/30 border-lightpink/50 text-eerie/55';
+            }
+
+            return `
+              <button
+                type="button"
+                data-q="${q.id}"
+                data-opt="${idx}"
+                class="${btnClasses}">
+                <span>${opt}</span>
+                ${iconHtml}
+              </button>
+            `;
+          })
+          .join('');
+
+        const feedbackHtml = hasAnswered
+          ? `
+            <div class="rounded-2xl p-3.5 text-xs sm:text-sm font-semibold ${
+              isCorrect
+                ? 'bg-emerald-50 border border-emerald-200 text-emerald-900'
+                : 'bg-rose-50 border border-rose-200 text-rose-900'
+            }">
+              <span class="font-bold">${isCorrect ? '¡Exacto!' : 'Casi — revisa el detalle:'}</span>
+              ${q.explanation}
+            </div>
+          `
+          : '';
+
+        card.innerHTML = `
+          <div class="flex items-start gap-3">
+            <span class="w-8 h-8 rounded-full bg-flamingo text-white font-heading font-bold text-sm flex items-center justify-center shrink-0 shadow-pill mt-0.5">
+              ${q.id}
+            </span>
+            <h3 class="font-heading font-semibold text-base sm:text-lg text-eerie leading-snug">
+              ${q.question}
+            </h3>
+          </div>
+          <div class="space-y-2.5">
+            ${optionsHtml}
+          </div>
+          ${feedbackHtml}
+        `;
+
+        mcContainer.appendChild(card);
+      });
+
+      mcContainer.querySelectorAll('button[data-q]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const qId = Number(btn.getAttribute('data-q'));
+          const optIdx = Number(btn.getAttribute('data-opt'));
+          mcAnswersState[qId] = optIdx;
+          updateMcScore();
+          renderMultipleChoice();
+        });
+      });
+    }
+
+    // =========================================================================
+    // 3. EJERCICIO 2: COMPLETA LAS FRASES (6 FRASES + ENTER NAVIGATION)
+    // =========================================================================
+    const fillExercises = [
+      {
+        id: 1,
+        before: 'Al principio no los conocía y cada uno iba',
+        after: '.',
+        answer: 'a su bola',
+        hint: 'Expresión coloquial para decir que cada persona hace su propia vida.'
+      },
+      {
+        id: 2,
+        before: 'A veces me',
+        after: 'de que cenen a la hora o se vayan a dormir cuando les toca.',
+        answer: 'encargo',
+        hint: 'Forma en presente («yo») del verbo encargarse.'
+      },
+      {
+        id: 3,
+        before: 'Soy negativa para algunas cosas, pero para otras trato de',
+        after: '.',
+        answer: 'darle la vuelta',
+        hint: 'Cambiar la perspectiva hacia el lado positivo.'
+      },
+      {
+        id: 4,
+        before: 'La limpieza es una batalla de todas las semanas,',
+        after: ': «¡venga chicos, hay que limpiar!»',
+        answer: 'en plan',
+        hint: 'Muletilla muy frecuente en España equivalente a «like / sort of».'
+      },
+      {
+        id: 5,
+        before: 'Tienes ese cariño que te',
+        after: 'tu familia porque son tus amigas.',
+        answer: 'arropa',
+        hint: 'Forma en 3.ª persona («ella / la familia») de arropar.'
+      },
+      {
+        id: 6,
+        before: 'Cuando vives solo, si no te',
+        after: 'limpiar nada, no tiene que hacerlo.',
+        answer: 'apetece',
+        hint: 'Verbo que significa «tener ganas de algo» (no te _______).'
+      }
+    ];
+
+    const wordBankItems = ['encargo', 'apetece', 'a su bola', 'arropa', 'en plan', 'darle la vuelta'];
+
+    const wordBankEl = document.getElementById('word-bank');
+    const fillContainer = document.getElementById('fill-container');
+    const fillSummaryEl = document.getElementById('fill-feedback-summary');
+
+    function renderWordBank() {
+      wordBankEl.innerHTML = '';
+      wordBankItems.forEach((word) => {
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className =
+          'px-3.5 py-1.5 rounded-full bg-softpink border border-lightpink text-eerie font-bold text-xs sm:text-sm hover:bg-flamingo hover:text-white hover:border-flamingo transition cursor-pointer';
+        pill.textContent = word;
+        pill.title = 'Haz clic para rellenar el siguiente campo vacío';
+        pill.addEventListener('click', () => {
+          const inputs = Array.from(document.querySelectorAll('.fill-input'));
+          const target = inputs.find((inp) => !inp.value.trim()) || inputs[0];
+          if (target) {
+            target.value = word;
+            target.focus();
+          }
+        });
+        wordBankEl.appendChild(pill);
+      });
+    }
+
+    function renderFillExercises() {
+      fillContainer.innerHTML = '';
+      fillExercises.forEach((item, index) => {
+        const row = document.createElement('div');
+        row.className = 'p-4 rounded-2xl bg-softpink/65 border border-lightpink/80 space-y-2';
+        row.innerHTML = `
+          <div class="flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-flamingo text-white font-heading font-bold text-xs flex items-center justify-center shrink-0 mt-1">
+              ${item.id}
+            </span>
+            <p class="text-sm sm:text-base font-semibold text-eerie leading-relaxed flex-1">
+              «${item.before}
+              <input
+                type="text"
+                data-fill-index="${index}"
+                aria-label="Espacio ${item.id}"
+                placeholder="..."
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                class="fill-input inline-block w-36 sm:w-44 mx-1 px-3 py-1 rounded-xl bg-white border-2 border-lightpink focus:outline-none focus:border-flamingo text-center font-bold text-eerie transition"
+              />
+              ${item.after}»
+            </p>
+          </div>
+          <div id="fill-msg-${index}" class="hidden pl-10 text-xs sm:text-sm font-bold"></div>
+        `;
+        fillContainer.appendChild(row);
+      });
+
+      // Navegación fluida con tecla Enter entre campos
+      const inputs = Array.from(document.querySelectorAll('.fill-input'));
+      inputs.forEach((input, idx) => {
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            if (idx < inputs.length - 1) {
+              inputs[idx + 1].focus();
+            } else {
+              checkFillAnswers();
+            }
+          }
+        });
+      });
+    }
+
+    function checkFillAnswers() {
+      const inputs = Array.from(document.querySelectorAll('.fill-input'));
+      let correctCount = 0;
+
+      inputs.forEach((input, idx) => {
+        const expected = normalizeText(fillExercises[idx].answer);
+        const userVal = normalizeText(input.value);
+        const msgEl = document.getElementById(`fill-msg-${idx}`);
+
+        input.classList.remove(
+          'border-lightpink',
+          'border-emerald-500',
+          'bg-emerald-50',
+          'text-emerald-900',
+          'border-rose-400',
+          'bg-rose-50',
+          'text-rose-900'
+        );
+
+        msgEl.classList.remove('hidden', 'text-emerald-700', 'text-rose-600');
+
+        if (userVal === expected) {
+          correctCount++;
+          input.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+          msgEl.classList.add('text-emerald-700');
+          msgEl.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> ¡Correcto! (${fillExercises[idx].answer})`;
+        } else {
+          input.classList.add('border-rose-400', 'bg-rose-50', 'text-rose-900');
+          msgEl.classList.add('text-rose-600');
+          msgEl.innerHTML = `<i class="fa-solid fa-circle-exclamation mr-1"></i> Inténtalo de nuevo — Pista: ${fillExercises[idx].hint}`;
+        }
+      });
+
+      fillSummaryEl.textContent = `Resultado: ${correctCount} de ${fillExercises.length} correctas`;
+    }
+
+    function showFillSolutions() {
+      const inputs = Array.from(document.querySelectorAll('.fill-input'));
+      inputs.forEach((input, idx) => {
+        input.value = fillExercises[idx].answer;
+      });
+      checkFillAnswers();
+    }
+
+    function resetFillExercises() {
+      const inputs = Array.from(document.querySelectorAll('.fill-input'));
+      inputs.forEach((input, idx) => {
+        input.value = '';
+        input.classList.remove(
+          'border-emerald-500',
+          'bg-emerald-50',
+          'text-emerald-900',
+          'border-rose-400',
+          'bg-rose-50',
+          'text-rose-900'
+        );
+        input.classList.add('border-lightpink');
+        const msgEl = document.getElementById(`fill-msg-${idx}`);
+        msgEl.classList.add('hidden');
+      });
+      fillSummaryEl.textContent = '';
+    }
+
+    document.getElementById('check-fill-btn').addEventListener('click', checkFillAnswers);
+    document.getElementById('show-fill-btn').addEventListener('click', showFillSolutions);
+    document.getElementById('reset-fill-btn').addEventListener('click', resetFillExercises);
+
+    // =========================================================================
+    // 4. EJERCICIO 3: MINI-PRODUCCIÓN ESCRITA + COPIAR AL PORTAPAPELES
+    // =========================================================================
+    const writingPrompts = [
+      {
+        id: 1,
+        question: '¿Prefieres vivir solo o con compañeros de piso / pareja? ¿Por qué?',
+        placeholder: 'Escribe 2–3 frases aquí (ej: Prefiero vivir... porque en casa mando yo...)'
+      },
+      {
+        id: 2,
+        question: '¿Cuál es el conflicto más típico en la convivencia?',
+        placeholder: 'Escribe 2–3 frases aquí (ej: Para mí, lo más difícil es lidiar con...)'
+      },
+      {
+        id: 3,
+        question: 'Usa 2 expresiones nuevas del video en un mini-ejemplo sobre tu semana.',
+        placeholder: 'Escribe 2–3 frases aquí (ej: Esta semana no me apetece... así que voy a mi bola...)'
+      }
+    ];
+
+    const writingContainer = document.getElementById('writing-prompts-container');
+
+    function renderWritingPrompts() {
+      writingContainer.innerHTML = '';
+      writingPrompts.forEach((p) => {
+        const card = document.createElement('article');
+        card.className = 'bg-white rounded-3xl border border-lightpink p-5 shadow-card flex flex-col justify-between gap-3';
+        card.innerHTML = `
+          <div class="space-y-2.5">
+            <span class="w-8 h-8 rounded-full bg-flamingo text-white font-heading font-bold text-sm flex items-center justify-center shadow-pill">
+              ${p.id}
+            </span>
+            <h3 class="font-heading font-semibold text-base sm:text-lg text-eerie leading-snug">
+              ${p.question}
+            </h3>
+          </div>
+          <textarea
+            id="writing-answer-${p.id}"
+            rows="4"
+            placeholder="${p.placeholder}"
+            class="w-full p-3.5 rounded-2xl bg-softpink/70 border border-lightpink focus:outline-none focus:border-flamingo focus:bg-white text-sm font-semibold text-eerie placeholder:text-eerie/45 resize-y transition"
+          ></textarea>
+        `;
+        writingContainer.appendChild(card);
+      });
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('copy-toast');
+      const toastText = document.getElementById('copy-toast-text');
+      toastText.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3200);
+    }
+
+    document.getElementById('copy-answers-btn').addEventListener('click', () => {
+      const lines = [
+        'Tarea de Escucha Real — ¿Vivir solo o acompañado? (Barcelona)',
+        '------------------------------------------------------------'
+      ];
+
+      writingPrompts.forEach((p) => {
+        const val = document.getElementById(`writing-answer-${p.id}`).value.trim();
+        lines.push(`${p.id}. ${p.question}`);
+        lines.push(`Respuesta: ${val || '(Sin responder aún)'}`);
+        lines.push('');
+      });
+
+      const formattedText = lines.join('\n').trim();
+
+      const tempTextarea = document.createElement('textarea');
+      tempTextarea.value = formattedText;
+      tempTextarea.style.position = 'fixed';
+      tempTextarea.style.left = '-9999px';
+      document.body.appendChild(tempTextarea);
+      tempTextarea.select();
+
+      try {
+        document.execCommand('copy');
+        showToast('¡Respuestas copiadas! Ya puedes pegarlas en el chat.');
+      } catch (err) {
+        showToast('No se pudo copiar automáticamente; selecciona el texto.');
+      } finally {
+        document.body.removeChild(tempTextarea);
+      }
+    });
+
+    // =========================================================================
+    // 5. INICIALIZACIÓN AL CARGAR LA PÁGINA
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCategoryFilters();
+      renderVocabCards();
+      renderMultipleChoice();
+      renderWordBank();
+      renderFillExercises();
+      renderWritingPrompts();
+    });
+  </script>
+</body>
+</html>
