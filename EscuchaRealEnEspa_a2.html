@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La calidad de vida en Valencia: Conversación y Escucha Real</title>
+
+  <!-- Google Fonts: Fredoka & Quicksand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- FontAwesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            flamingo: '#FF79AC',
+            lightpink: '#FFB3D1',
+            softpink: '#FFF5F9',
+            eerie: '#121118',
+          },
+          fontFamily: {
+            heading: ['Fredoka', 'sans-serif'],
+            body: ['Quicksand', 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 10px 25px -5px rgba(255, 121, 172, 0.14), 0 4px 10px -2px rgba(18, 17, 24, 0.05)',
+            pill: '0 4px 12px rgba(255, 121, 172, 0.25)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: #FFF5F9;
+      color: #121118;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Responsive 16:9 YouTube Wrapper */
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 1.25rem;
+      border: 2px solid #FFB3D1;
+      background-color: #121118;
+      box-shadow: 0 12px 30px -8px rgba(255, 121, 172, 0.3);
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Smooth slide transitions */
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-slide {
+      animation: fadeSlide 0.28s ease-out forwards;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #FFB3D1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #FF79AC;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-flamingo selection:text-white">
+
+  <!-- Top Navigation / Quick Jump Bar -->
+  <nav class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-lightpink/70">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="w-8 h-8 rounded-full bg-flamingo text-white flex items-center justify-center font-heading font-bold text-sm shadow-pill">
+          ES
+        </span>
+        <span class="font-heading font-semibold text-eerie text-sm sm:text-base">
+          Valencia • Calidad de vida
+        </span>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-bold">
+        <a href="#parte-1" class="px-3 py-1.5 rounded-full bg-softpink text-eerie hover:bg-flamingo hover:text-white transition">
+          1. Conversación
+        </a>
+        <a href="#parte-2" class="px-3 py-1.5 rounded-full bg-softpink text-eerie hover:bg-flamingo hover:text-white transition">
+          2. Video
+        </a>
+        <a href="#parte-3" class="px-3 py-1.5 rounded-full bg-softpink text-eerie hover:bg-flamingo hover:text-white transition">
+          3. Transcripción
+        </a>
+        <a href="#parte-4" class="px-3 py-1.5 rounded-full bg-softpink text-eerie hover:bg-flamingo hover:text-white transition">
+          4. Vocabulario
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-12 sm:space-y-16">
+
+    <!-- HEADER -->
+    <header class="bg-white rounded-3xl border-2 border-lightpink p-6 sm:p-10 shadow-card text-center relative overflow-hidden">
+      <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-lightpink/25 pointer-events-none"></div>
+      <div class="absolute -bottom-14 -left-14 w-44 h-44 rounded-full bg-flamingo/10 pointer-events-none"></div>
+
+      <div class="relative z-10 space-y-4">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-softpink border border-lightpink text-flamingo font-heading font-semibold text-xs sm:text-sm tracking-wide uppercase">
+          <i class="fa-solid fa-sparkles"></i>
+          • CLASE DE ESPAÑOL • 
+        </span>
+
+        <h1 class="text-3xl sm:text-5xl font-heading font-bold text-eerie leading-tight">
+          La calidad de vida en Valencia
+        </h1>
+
+        <p class="text-base sm:text-xl font-semibold text-eerie/75 max-w-2xl mx-auto">
+          Expresión oral, escucha real y vocabulario clave
+        </p>
+      </div>
+    </header>
+
+    <!-- PARTE 1: EXPRESIÓN ORAL -->
+    <section id="parte-1" class="space-y-6 scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-flamingo mb-1">
+            Parte 1 • Expresión oral
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-heading font-bold text-eerie">
+            Hablemos de calidad de vida
+          </h2>
+        </div>
+        <button
+          id="toggle-all-hints"
+          type="button"
+          class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-lightpink text-eerie hover:border-flamingo hover:text-flamingo font-bold text-xs sm:text-sm transition shadow-sm">
+          <i class="fa-regular fa-lightbulb text-flamingo"></i>
+          <span>Mostrar todas las pistas</span>
+        </button>
+      </div>
+
+      <!-- Intro Prompt Card -->
+      <div class="bg-white rounded-3xl border border-lightpink p-5 sm:p-6 shadow-card flex items-start gap-4">
+        <div class="w-11 h-11 rounded-2xl bg-flamingo/15 text-flamingo flex items-center justify-center shrink-0 mt-0.5">
+          <i class="fa-solid fa-comments text-lg"></i>
+        </div>
+        <div class="space-y-1.5">
+          <h3 class="font-heading font-semibold text-lg text-eerie">
+            Calentamiento de conversación
+          </h3>
+          <p class="text-sm sm:text-base text-eerie/80 font-medium leading-relaxed">
+            Retomamos lo que estuvimos viendo sobre vivir en Valencia y el vocabulario nuevo que has estado practicando. Responde con naturalidad y conecta tus ideas con tu propia experiencia entre Canadá y España.
+          </p>
+        </div>
+      </div>
+
+      <!-- Questions Grid -->
+      <div id="questions-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        <!-- Rendered via JS -->
+      </div>
+    </section>
+
+    <!-- PARTE 2: VIDEO -->
+    <section id="parte-2" class="space-y-5 scroll-mt-20">
+      <div>
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-flamingo mb-1">
+          Parte 2 • Comprensión auditiva
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-heading font-bold text-eerie">
+          Escucha real: ¿Cuánto se gana y cómo se vive en Valencia?
+        </h2>
+        <p class="text-sm sm:text-base text-eerie/80 font-medium mt-2">
+          Mira y escucha la entrevista. Puedes apoyarte en las diapositivas de abajo para seguir la transcripción exacta mientras avanza el video.
+          <span class="block text-xs sm:text-sm text-eerie/60 italic mt-0.5">
+            Watch and listen to the interview. You can use the slides below to follow the exact transcript as the video plays.
+          </span>
+        </p>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-lightpink p-4 sm:p-6 shadow-card space-y-4">
+        <div class="max-w-3xl mx-auto w-full space-y-3">
+          <div class="video-wrapper">
+            <iframe
+              width="560"
+              height="315"
+              src="https://www.youtube.com/embed/lH8wF72VfCY?si=iuOquNUWuy67-tee"
+              title="YouTube video player"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-semibold text-eerie/75 pt-1">
+            <span>¿Prefieres verlo directamente en YouTube? / Prefer watching directly on YouTube?</span>
+            <a
+              href="https://www.youtube.com/watch?v=lH8wF72VfCY"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-flamingo hover:underline font-bold">
+              <span>Abrir en YouTube</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTE 3: TRANSCRIPCIÓN EN DIAPOSITIVAS DESLIZABLES -->
+    <section id="parte-3" class="space-y-5 scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-flamingo mb-1">
+            Parte 3 • Apoyo de lectura en vivo
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-heading font-bold text-eerie">
+            Transcripción fragmentada de la entrevista
+          </h2>
+          <p class="text-xs sm:text-sm text-eerie/75 font-medium mt-1">
+            Usa los botones o las flechas del teclado (<kbd class="px-1.5 py-0.5 bg-white border border-lightpink rounded text-xs">←</kbd> <kbd class="px-1.5 py-0.5 bg-white border border-lightpink rounded text-xs">→</kbd>) para avanzar fragmento por fragmento.
+          </p>
+        </div>
+
+        <button
+          id="toggle-transcript-view"
+          type="button"
+          class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-lightpink text-eerie hover:border-flamingo hover:text-flamingo font-bold text-xs sm:text-sm transition shadow-sm">
+          <i class="fa-solid fa-layer-group text-flamingo"></i>
+          <span id="toggle-transcript-label">Ver todas las diapositivas</span>
+        </button>
+      </div>
+
+      <!-- Carousel View -->
+      <div id="carousel-container" class="bg-white rounded-3xl border-2 border-lightpink p-5 sm:p-8 shadow-card space-y-6">
+        <!-- Top Bar: Slide Counter & Progress -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between text-xs sm:text-sm font-bold">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-flamingo text-white shadow-pill">
+              <i class="fa-solid fa-closed-captioning"></i>
+              <span id="slide-badge">Fragmento 1 de 9</span>
+            </span>
+            <span id="slide-speaker-tag" class="text-eerie/65 font-semibold">
+              Entrevista en Valencia
+            </span>
+          </div>
+          <!-- Progress Bar -->
+          <div class="w-full h-2 bg-softpink rounded-full overflow-hidden border border-lightpink/50">
+            <div id="slide-progress" class="h-full bg-flamingo transition-all duration-300 rounded-full" style="width: 11.11%"></div>
+          </div>
+        </div>
+
+        <!-- Slide Content Box -->
+        <div
+          id="slide-stage"
+          class="min-h-[210px] sm:min-h-[230px] bg-softpink/80 rounded-2xl border border-lightpink p-5 sm:p-8 flex items-center touch-pan-y">
+          <p id="slide-text" class="text-lg sm:text-xl text-eerie font-semibold leading-relaxed whitespace-pre-line w-full"></p>
+        </div>
+
+        <!-- Navigation Controls & Numbered Pills -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-1">
+          <button
+            id="prev-slide-btn"
+            type="button"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-softpink border border-lightpink text-eerie font-bold text-sm hover:bg-flamingo hover:text-white hover:border-flamingo disabled:opacity-40 disabled:pointer-events-none transition">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Anterior</span>
+          </button>
+
+          <!-- Numbered Pills 1..9 -->
+          <div id="slide-pills" class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+            <!-- Rendered via JS -->
+          </div>
+
+          <button
+            id="next-slide-btn"
+            type="button"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-flamingo text-white font-bold text-sm hover:bg-eerie shadow-pill disabled:opacity-40 disabled:pointer-events-none transition">
+            <span>Siguiente</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- All Slides List View (Hidden by default) -->
+      <div id="all-slides-container" class="hidden space-y-4">
+        <!-- Rendered via JS -->
+      </div>
+    </section>
+
+    <!-- PARTE 4: VOCABULARIO SUGERIDO -->
+    <section id="parte-4" class="space-y-6 scroll-mt-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-flamingo mb-1">
+            Parte 4 • Vocabulario y expresiones reales
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-heading font-bold text-eerie">
+            Vocabulario clave de la entrevista
+          </h2>
+          <p class="text-sm text-eerie/75 font-medium mt-1">
+            Expresiones naturales, conectores y vocabulario de trabajo y vivienda con traducción al inglés.
+          </p>
+        </div>
+
+        <!-- Toggle English Translation for Self-Test -->
+        <button
+          id="toggle-english-btn"
+          type="button"
+          class="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-eerie text-white hover:bg-flamingo font-bold text-xs sm:text-sm transition shadow-sm">
+          <i id="toggle-english-icon" class="fa-solid fa-eye-slash"></i>
+          <span id="toggle-english-label">Ocultar inglés (Modo práctica)</span>
+        </button>
+      </div>
+
+      <!-- Search & Category Filter Bar -->
+      <div class="bg-white rounded-3xl border border-lightpink p-4 sm:p-5 shadow-card space-y-4">
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-flamingo"></i>
+          <input
+            id="vocab-search"
+            type="text"
+            placeholder="Buscar palabra en español, inglés o ejemplo..."
+            class="w-full pl-11 pr-4 py-3 rounded-2xl bg-softpink/70 border border-lightpink focus:outline-none focus:border-flamingo focus:bg-white text-sm sm:text-base font-semibold text-eerie placeholder:text-eerie/45 transition"
+          />
+        </div>
+
+        <div id="vocab-filters" class="flex flex-wrap items-center gap-2">
+          <!-- Category pills rendered via JS -->
+        </div>
+      </div>
+
+      <!-- Vocabulary Cards Grid -->
+      <div id="vocab-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Rendered via JS -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="vocab-empty" class="hidden bg-white rounded-3xl border border-lightpink p-8 text-center space-y-2">
+        <i class="fa-regular fa-face-smile-beam text-3xl text-flamingo"></i>
+        <p class="font-heading font-semibold text-lg text-eerie">No encontramos esa expresión</p>
+        <p class="text-sm text-eerie/70">Prueba con otra palabra o selecciona la categoría «Todos».</p>
+      </div>
+    </section>
+        
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-5xl mx-auto px-4 sm:px-6 pb-10 pt-4 text-center text-xs sm:text-sm text-eerie/60 font-semibold">
+    Material personalizado de español • Expresión oral y escucha real en Valencia
+  </footer>
+
+  <!-- Interactive Application Logic -->
+  <script>
+    // =========================================================================
+    // 1. DATA: CONVERSATION QUESTIONS (PARTE 1)
+    // =========================================================================
+    const conversationQuestions = [
+      {
+        number: 1,
+        question: 'Para ti, ¿qué significa realmente tener una buena «calidad de vida» hoy en día?',
+        hints: 'Puedes usar: tiempo libre, estabilidad, tranquilidad, buen ambiente, precios razonables, equilibrio entre trabajo y vida personal.'
+      },
+      {
+        number: 2,
+        question: 'En la tarea anterior vimos distintas opiniones sobre vivir en Valencia. ¿Qué es lo que más te llama la atención de la vida en España comparado con Canadá?',
+        hints: 'Puedes usar: respecto a Canadá..., me llama la atención que..., el ritmo de vida, la gente en la calle, el transporte público.'
+      },
+      {
+        number: 3,
+        question: '¿Qué pesa más en tu día a día: tener un sueldo más alto o disfrutar de precios más razonables y un ritmo de vida más tranquilo?',
+        hints: 'Puedes usar: más allá del sueldo..., creo que vale más..., llegar justo a fin de mes, ahorrar, vivir tranquilo.'
+      },
+      {
+        number: 4,
+        question: 'Cuando llegaste a España o empezaste a escuchar español en la calle, ¿qué fue lo primero que te sorprendió o te costó más entender?',
+        hints: 'Puedes usar: me sorprendió gratamente..., hablan muy rápido, unen las palabras, expresiones coloquiales.'
+      },
+      {
+        number: 5,
+        question: '¿Crees que el turismo masivo cambia mucho la esencia y la calidad de vida de una ciudad? ¿Cómo lo ves en los lugares donde has vivido?',
+        hints: 'Puedes usar: la masificación, ciudad muy turistificada, subir los precios del alquiler, perder autenticidad.'
+      },
+      {
+        number: 6,
+        question: 'Si pudieras elegir el lugar ideal para vivir los próximos años (en el centro de una gran ciudad o en un pueblo bien conectado a las afueras), ¿qué elegirías y por qué?',
+        hints: 'Puedes usar: me mudaría a..., a las afueras, bien conectado en tren, más barato que el centro, merece la pena.'
+      }
+    ];
+
+    // =========================================================================
+    // 2. DATA: EXACT TRANSCRIPT SLIDES (PARTE 3)
+    // CRITICAL: Text preserved 100% verbatim as provided by user.
+    // =========================================================================
+    const transcriptSlides = [
+      {
+        id: 1,
+        label: 'Introducción • Presentación',
+        text: `Así que vamos a empezar por lo básico. ¿Cuánto realmente se gana en Valencia y en la Comunidad de Valencia? Creo que de momento eres la persona más amable de Valencia, ¿eh? O sea, aquí tienes el título, ya te lo ponemos, tienes la corona de la persona más amable de valencia. Aquí tenemos a Carlos, ¿y qué tal estás?`
+      },
+      {
+        id: 2,
+        label: 'Mudanza desde Barcelona',
+        text: `- Muy bien, ahora vengo del trabajo. Yo de hecho, yo vivir vivir vivo en Carcaixent, aunque trabajo en Valencia. Yo soy originario de Barcelona y me he mudado aquí por un tema de, bueno, de que podía escalar un poco más en mi empresa viniendo para aquí y sobre todo por el precio del alquiler, que aunque Valencia empieza a estar un poco jodido, pues aún así respecto a Barcelona está bien.`
+      },
+      {
+        id: 3,
+        label: 'Trabajo y franja salarial',
+        text: `Lo primero de todo, ¿a qué te dedicas? 
+
+- Trabajo haciendo socios para una ONG. 
+
+¿Cuánto se puede ganar aproximadamente en un puesto como este? Que nos puedas decir una franja salarial.
+
+- Pues estás entre un mes malo 1100 y un mes bueno pues 1500.`
+      },
+      {
+        id: 4,
+        label: 'Transporte público y Renfe',
+        text: `Según eh tu punto de vista, ¿qué tal está conectada Valencia en cuanto a transporte público? Y tal. 
+
+- A ver, respecto a Cataluña. Yo creo que el metro de Barcelona, por ejemplo, tiene más regularidad en lo que es en los trenes que pasan, pero lo que es la Renfe, por ejemplo, me he sorprendido gratamente porque la Renfe en Cataluña funciona muy muy muy muy mal. Y aquí, dentro de lo esperable.`
+      },
+      {
+        id: 5,
+        label: 'Precio del alquiler',
+        text: `¿Cuánto pagas de alquiler y cuánto puede variar de un piso en el centro a ese piso donde tú estás?
+
+- Yo estoy pagando 720 en Carcaxent, es una es un alquiler. Yo creo que tranquilamente en el centro de Valencia, si es lo que me preguntas, el doble para empezar a hablar, ¿no? 1400 o así. Entonces, para mí es inaccesible. Bueno, al final yo vivo con mi pareja o vivimos en sociedad, ¿no? Que si eres soltero, lo vas a pasar bastante más más canutas, ¿no? para pagar el alquiler.`
+      },
+      {
+        id: 6,
+        label: '¿Merece la pena vivir en Valencia?',
+        text: `¿Merece la pena vivir en Valencia? 
+
+- Para mí sí, o sea, más allá de precios de alquiler, que es un poco mejor que que Barcelona, a nivel de calidad de vida, creo que aún habiendo muchos turistas, creo que no está tan turistificada, que es más auténtica que Barcelona. Yo he vivido en el centro de Barcelona y, ostras, es un rollo más diferente, ¿no? La masificación que hay que hay allí. Y creo que que vale la pena.`
+      },
+      {
+        id: 7,
+        label: 'Valencia ciudad vs. Comunitat',
+        text: `Antes de hablar de alquileres o vivienda hay que empezar por algo básico, ¿cuánto se gana realmente en Valencia? Y no solo en la ciudad, sino en toda la Comunitat Valenciana. Porque aquí hay una diferencia muy grande que muchas veces se pasa por alto; No se gana lo mismo en Valencia que en la Comunitat Valenciana. Aquí, en Valencia ciudad, la gran mayoría del empleo se concentra en servicios: hostelería, comercio, oficinas, educación, sanidad. Y cada vez más trabajos ligados a la tecnología. Esto genera muchos puestos de trabajo pero no necesariamente sueldos altos.`
+      },
+      {
+        id: 8,
+        label: 'Rangos medios e industria',
+        text: `En la ciudad el sueldo más habitual se mueve en rangos medios. Suficiente para trabajar y vivir, pero muy justo tal y como están los precios ahora mismo. Cuando sales de Valencia ciudad y miras toda la comunitat, el mapa cambia por completo. Aquí aparece muchos más trabajos industriales. Sectores que no siempre pagan sueldos espectaculares pero que nos dan algo que muchos buscamos, estabilidad.`
+      },
+      {
+        id: 9,
+        label: 'Conclusión: economía de clase media',
+        text: `Por lo tanto, Valencia no es una comunidad con sueldos altísimos, pero tampoco es una comunidad precaria. Es una economía, como siempre os he dicho, de clase media. El problema es cuando los precios de la ciudad empiezan a comportarse como si esto fuera Madrid o Barcelona, sin que los sueldos puedan ni compararse.`
+      }
+    ];
+
+    // =========================================================================
+    // 3. DATA: VOCABULARY & EXPRESSIONS (PARTE 4)
+    // =========================================================================
+    const vocabularyItems = [
+      {
+        term: 'la corona',
+        english: 'the crown',
+        category: 'Expresiones coloquiales',
+        example: 'Tienes la corona de la persona más amable de Valencia.'
+      },
+      {
+        term: 'vengo del',
+        english: "I'm coming from / I just got back from",
+        category: 'Expresiones coloquiales',
+        example: 'Ahora vengo del trabajo.'
+      },
+      {
+        term: 'de hecho',
+        english: 'in fact / actually',
+        category: 'Conectores y estructura',
+        example: 'Yo de hecho vivo en Carcaixent, aunque trabajo en Valencia.'
+      },
+      {
+        term: 'Carcaixent',
+        english: 'Carcaixent (town near Valencia, Spain)',
+        category: 'Vivienda y ciudad',
+        example: 'Yo vivo en Carcaixent, a unos 35 minutos de Valencia.'
+      },
+      {
+        term: 'aunque',
+        english: 'although / even though',
+        category: 'Conectores y estructura',
+        example: 'Vivo fuera, aunque trabajo en Valencia.'
+      },
+      {
+        term: 'me he mudado',
+        english: 'I moved / I have moved (house/city)',
+        category: 'Vivienda y ciudad',
+        example: 'Soy de Barcelona y me he mudado aquí por trabajo.'
+      },
+      {
+        term: 'podía escalar',
+        english: 'I could move up / get promoted',
+        category: 'Trabajo y dinero',
+        example: 'Podía escalar un poco más en mi empresa viniendo aquí.'
+      },
+      {
+        term: 'un poco jodido',
+        english: 'a bit rough / tough / messed up (colloquial)',
+        category: 'Expresiones coloquiales',
+        example: 'El precio del alquiler en Valencia empieza a estar un poco jodido.'
+      },
+      {
+        term: 'aún así',
+        english: 'even so / still / nevertheless',
+        category: 'Conectores y estructura',
+        example: 'Aún así, respecto a Barcelona está bien.'
+      },
+      {
+        term: 'respecto a',
+        english: 'regarding / compared to / with respect to',
+        category: 'Conectores y estructura',
+        example: 'Respecto a Barcelona, Valencia es más barata.'
+      },
+      {
+        term: 'socios',
+        english: 'members / regular donors / partners',
+        category: 'Trabajo y dinero',
+        example: 'Trabajo haciendo socios para una ONG.'
+      },
+      {
+        term: 'un puesto',
+        english: 'a position / a job role',
+        category: 'Trabajo y dinero',
+        example: '¿Cuánto se puede ganar en un puesto como este?'
+      },
+      {
+        term: 'una franja salarial',
+        english: 'a salary range / pay bracket',
+        category: 'Trabajo y dinero',
+        example: '¿Nos puedes decir una franja salarial aproximada?'
+      },
+      {
+        term: 'en cuanto a',
+        english: 'regarding / in terms of / as for',
+        category: 'Conectores y estructura',
+        example: '¿Qué tal está conectada Valencia en cuanto a transporte público?'
+      },
+      {
+        term: 'la Renfe',
+        english: "Renfe (Spain's national railway / commuter trains)",
+        category: 'Vivienda y ciudad',
+        example: 'La Renfe aquí funciona dentro de lo esperable.'
+      },
+      {
+        term: 'gratamente',
+        english: 'pleasantly',
+        category: 'Expresiones coloquiales',
+        example: 'Me he sorprendido gratamente con los trenes aquí.'
+      },
+      {
+        term: 'dentro de lo esperable',
+        english: 'within expectations / as expected',
+        category: 'Expresiones coloquiales',
+        example: 'El servicio funciona dentro de lo esperable.'
+      },
+      {
+        term: 'vivo con mi pareja',
+        english: 'I live with my partner',
+        category: 'Vivienda y ciudad',
+        example: 'Al final yo vivo con mi pareja y compartimos gastos.'
+      },
+      {
+        term: 'canutas (pasarlo canutas)',
+        english: 'to have a really hard time / struggle financially (colloquial)',
+        category: 'Expresiones coloquiales',
+        example: 'Si eres soltero, lo vas a pasar bastante más canutas para pagar el alquiler.'
+      },
+      {
+        term: 'más allá de',
+        english: 'beyond / apart from',
+        category: 'Conectores y estructura',
+        example: 'Más allá de precios de alquiler, tiene buena calidad de vida.'
+      },
+      {
+        term: 'ostras',
+        english: 'wow / gosh / man (mild Spanish exclamation)',
+        category: 'Expresiones coloquiales',
+        example: 'He vivido en el centro de Barcelona y, ostras, es un rollo diferente.'
+      },
+      {
+        term: 'un rollo',
+        english: 'a vibe / a style / a thing (colloquial)',
+        category: 'Expresiones coloquiales',
+        example: 'Es un rollo más diferente, con mucha masificación.'
+      },
+      {
+        term: 'la masificación',
+        english: 'overcrowding / mass tourism',
+        category: 'Vivienda y ciudad',
+        example: 'La masificación turística que hay allí cambia la ciudad.'
+      },
+      {
+        term: 'se pasa por alto',
+        english: 'is overlooked / goes unnoticed',
+        category: 'Conectores y estructura',
+        example: 'Hay una diferencia muy grande que muchas veces se pasa por alto.'
+      },
+      {
+        term: 'la gran mayoría',
+        english: 'the vast majority',
+        category: 'Conectores y estructura',
+        example: 'La gran mayoría del empleo se concentra en servicios.'
+      },
+      {
+        term: 'ligados',
+        english: 'linked / tied / connected',
+        category: 'Trabajo y dinero',
+        example: 'Cada vez hay más trabajos ligados a la tecnología.'
+      },
+      {
+        term: 'se mueve en rangos medios',
+        english: 'stays in mid-range levels',
+        category: 'Trabajo y dinero',
+        example: 'En la ciudad el sueldo más habitual se mueve en rangos medios.'
+      },
+      {
+        term: 'muy justo',
+        english: 'very tight / barely enough',
+        category: 'Trabajo y dinero',
+        example: 'Suficiente para vivir, pero muy justo con estos precios.'
+      },
+      {
+        term: 'tal y como están',
+        english: 'just the way they are / given how things are',
+        category: 'Conectores y estructura',
+        example: 'Muy justo tal y como están los precios ahora mismo.'
+      },
+      {
+        term: 'por lo tanto',
+        english: 'therefore / consequently',
+        category: 'Conectores y estructura',
+        example: 'Por lo tanto, Valencia no es una comunidad precaria.'
+      },
+      {
+        term: 'una comunidad precaria',
+        english: 'a precarious / low-income region',
+        category: 'Trabajo y dinero',
+        example: 'Tampoco es una comunidad precaria; es de clase media.'
+      },
+      {
+        term: 'clase media',
+        english: 'middle class',
+        category: 'Trabajo y dinero',
+        example: 'Es una economía de clase media.'
+      },
+      {
+        term: 'comportarse',
+        english: 'to behave / to act',
+        category: 'Vivienda y ciudad',
+        example: 'Los precios de la ciudad empiezan a comportarse como Madrid o Barcelona.'
+      },
+      {
+        term: 'como si',
+        english: 'as if',
+        category: 'Conectores y estructura',
+        example: 'Como si esto fuera Madrid o Barcelona.'
+      },
+            {
+        term: 'merece la pena / vale la pena',
+        english: "it's worth it",
+        category: 'Expresiones coloquiales',
+        example: '¿Merece la pena vivir en Valencia? Creo que vale la pena.',
+        bonus: true
+      },
+      {
+        term: 'turistificada',
+        english: 'over-touristed / overly touristy',
+        category: 'Vivienda y ciudad',
+        example: 'Creo que Valencia no está tan turistificada como Barcelona.',
+        bonus: true
+      }
+    ];
+
+    // =========================================================================
+    // 4. RENDER PARTE 1: QUESTIONS
+    // =========================================================================
+    const questionsGrid = document.getElementById('questions-grid');
+    let allHintsVisible = false;
+
+    function renderQuestions() {
+      questionsGrid.innerHTML = '';
+      conversationQuestions.forEach((q) => {
+        const card = document.createElement('article');
+        card.className = 'bg-white rounded-3xl border border-lightpink p-5 sm:p-6 shadow-card flex flex-col justify-between gap-4 transition hover:border-flamingo';
+        card.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="w-8 h-8 rounded-full bg-flamingo text-white font-heading font-bold text-sm flex items-center justify-center shadow-pill">
+                ${q.number}
+              </span>
+              <button
+                type="button"
+                data-hint-btn="${q.number}"
+                class="inline-flex items-center gap-1.5 text-xs font-bold text-flamingo hover:text-eerie transition px-2.5 py-1 rounded-full bg-softpink">
+                <i class="fa-regular fa-lightbulb"></i>
+                <span>Pistas</span>
+              </button>
+            </div>
+            <p class="text-base sm:text-lg font-bold text-eerie leading-snug">
+              ${q.question}
+            </p>
+          </div>
+          <div id="hint-box-${q.number}" class="${allHintsVisible ? '' : 'hidden'} bg-softpink rounded-2xl border border-lightpink/80 p-3.5 text-xs sm:text-sm text-eerie/85 font-semibold">
+            <span class="text-flamingo font-bold">Ideas para usar:</span> ${q.hints}
+          </div>
+        `;
+        questionsGrid.appendChild(card);
+      });
+
+      // Individual hint toggle listeners
+      document.querySelectorAll('[data-hint-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-hint-btn');
+          const box = document.getElementById(`hint-box-${id}`);
+          box.classList.toggle('hidden');
+        });
+      });
+    }
+
+    document.getElementById('toggle-all-hints').addEventListener('click', (e) => {
+      allHintsVisible = !allHintsVisible;
+      const span = e.currentTarget.querySelector('span');
+      span.textContent = allHintsVisible ? 'Ocultar todas las pistas' : 'Mostrar todas las pistas';
+      transcriptSlides; // keep scope clean
+      conversationQuestions.forEach((q) => {
+        const box = document.getElementById(`hint-box-${q.number}`);
+        if (box) {
+          box.classList.toggle('hidden', !allHintsVisible);
+        }
+      });
+    });
+
+    // =========================================================================
+    // 5. RENDER PARTE 3: INTERACTIVE SLIDES CAROUSEL
+    // =========================================================================
+    let currentSlideIndex = 0;
+    let isAllSlidesView = false;
+
+    const slideBadge = document.getElementById('slide-badge');
+    const slideSpeakerTag = document.getElementById('slide-speaker-tag');
+    const slideProgress = document.getElementById('slide-progress');
+    const slideText = document.getElementById('slide-text');
+    const slidePills = document.getElementById('slide-pills');
+    const prevSlideBtn = document.getElementById('prev-slide-btn');
+    const nextSlideBtn = document.getElementById('next-slide-btn');
+    const carouselContainer = document.getElementById('carousel-container');
+    const allSlidesContainer = document.getElementById('all-slides-container');
+    const toggleTranscriptBtn = document.getElementById('toggle-transcript-view');
+    const toggleTranscriptLabel = document.getElementById('toggle-transcript-label');
+
+    function renderSlidePills() {
+      slidePills.innerHTML = '';
+      transcriptSlides.forEach((slide, idx) => {
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        const active = idx === currentSlideIndex;
+        pill.className = active
+          ? 'w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-flamingo text-white font-heading font-bold text-xs sm:text-sm shadow-pill transition transform scale-105'
+          : 'w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-softpink border border-lightpink text-eerie font-heading font-semibold text-xs sm:text-sm hover:border-flamingo hover:text-flamingo transition';
+        pill.textContent = slide.id;
+        pill.setAttribute('aria-label', `Ir a fragmento ${slide.id}`);
+        pill.addEventListener('click', () => goToSlide(idx));
+        slidePills.appendChild(pill);
+      });
+    }
+
+    function updateSlideDisplay() {
+      const current = transcriptSlides[currentSlideIndex];
+      const total = transcriptSlides.length;
+
+      slideBadge.textContent = `Fragmento ${current.id} de ${total}`;
+      slideSpeakerTag.textContent = current.label;
+      slideProgress.style.width = `${((currentSlideIndex + 1) / total) * 100}%`;
+
+      // Animate text smoothly
+      slideText.classList.remove('animate-slide');
+      void slideText.offsetWidth; // trigger reflow
+      slideText.textContent = current.text;
+      slideText.classList.add('animate-slide');
+
+      prevSlideBtn.disabled = currentSlideIndex === 0;
+      nextSlideBtn.disabled = currentSlideIndex === total - 1;
+
+      renderSlidePills();
+    }
+
+    function goToSlide(index) {
+      if (index >= 0 && index < transcriptSlides.length) {
+        currentSlideIndex = index;
+        updateSlideDisplay();
+      }
+    }
+
+    prevSlideBtn.addEventListener('click', () => goToSlide(currentSlideIndex - 1));
+    nextSlideBtn.addEventListener('click', () => goToSlide(currentSlideIndex + 1));
+
+    // Keyboard Left / Right arrow support
+    document.addEventListener('keydown', (e) => {
+      if (isAllSlidesView) return;
+      if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+
+      if (e.key === 'ArrowLeft') {
+        goToSlide(currentSlideIndex - 1);
+      } else if (e.key === 'ArrowRight') {
+        goToSlide(currentSlideIndex + 1);
+      }
+    });
+
+    // Touch swipe support on slide stage
+    let touchStartX = 0;
+    const slideStage = document.getElementById('slide-stage');
+    slideStage.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    slideStage.addEventListener('touchend', (e) => {
+      const touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 45) {
+        if (diff > 0) {
+          goToSlide(currentSlideIndex + 1);
+        } else {
+          goToSlide(currentSlideIndex - 1);
+        }
+      }
+    }, { passive: true });
+
+    // Render All Slides view
+    function renderAllSlidesView() {
+      allSlidesContainer.innerHTML = '';
+      transcriptSlides.forEach((slide) => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-3xl border border-lightpink p-5 sm:p-6 shadow-card space-y-3';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-flamingo text-white font-heading font-bold text-xs">
+              Fragmento ${slide.id}
+            </span>
+            <span class="text-xs font-bold text-eerie/60">${slide.label}</span>
+          </div>
+          <p class="text-base sm:text-lg text-eerie font-semibold leading-relaxed whitespace-pre-line">${slide.text}</p>
+        `;
+        allSlidesContainer.appendChild(card);
+      });
+    }
+
+    toggleTranscriptBtn.addEventListener('click', () => {
+      isAllSlidesView = !isAllSlidesView;
+      if (isAllSlidesView) {
+        carouselContainer.classList.add('hidden');
+        allSlidesContainer.classList.remove('hidden');
+        toggleTranscriptLabel.textContent = 'Vista de carrusel';
+      } else {
+        allSlidesContainer.classList.add('hidden');
+        carouselContainer.classList.remove('hidden');
+        toggleTranscriptLabel.textContent = 'Ver todas las diapositivas';
+      }
+    });
+
+    // =========================================================================
+    // 6. RENDER PARTE 4: VOCABULARY FILTERING & SEARCH
+    // =========================================================================
+    const categories = [
+      'Todos',
+      'Expresiones coloquiales',
+      'Trabajo y dinero',
+      'Conectores y estructura',
+      'Vivienda y ciudad'
+    ];
+
+    let activeCategory = 'Todos';
+    let searchQuery = '';
+    let hideEnglish = false;
+
+    const vocabFilters = document.getElementById('vocab-filters');
+    const vocabGrid = document.getElementById('vocab-grid');
+    const vocabEmpty = document.getElementById('vocab-empty');
+    const vocabSearch = document.getElementById('vocab-search');
+    const toggleEnglishBtn = document.getElementById('toggle-english-btn');
+    const toggleEnglishIcon = document.getElementById('toggle-english-icon');
+    const toggleEnglishLabel = document.getElementById('toggle-english-label');
+
+    function renderCategoryFilters() {
+      vocabFilters.innerHTML = '';
+      categories.forEach((cat) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isActive = cat === activeCategory;
+        btn.className = isActive
+          ? 'px-3.5 py-1.5 rounded-full bg-flamingo text-white font-bold text-xs sm:text-sm shadow-pill transition'
+          : 'px-3.5 py-1.5 rounded-full bg-softpink border border-lightpink text-eerie font-bold text-xs sm:text-sm hover:border-flamingo hover:text-flamingo transition';
+        btn.textContent = cat;
+        btn.addEventListener('click', () => {
+          activeCategory = cat;
+          renderCategoryFilters();
+          renderVocabCards();
+        });
+        vocabFilters.appendChild(btn);
+      });
+    }
+
+    function renderVocabCards() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = vocabularyItems.filter((item) => {
+        const matchesCat = activeCategory === 'Todos' || item.category === activeCategory;
+        const matchesSearch =
+          !q ||
+          item.term.toLowerCase().includes(q) ||
+          item.english.toLowerCase().includes(q) ||
+          item.example.toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      vocabGrid.innerHTML = '';
+
+      if (filtered.length === 0) {
+        vocabEmpty.classList.remove('hidden');
+        return;
+      }
+
+      vocabEmpty.classList.add('hidden');
+
+      filtered.forEach((item) => {
+        const card = document.createElement('article');
+        card.className = 'bg-white rounded-3xl border border-lightpink p-5 shadow-card flex flex-col justify-between gap-3 transition hover:border-flamingo';
+        card.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="font-heading font-bold text-lg text-eerie leading-snug">
+                ${item.term}
+              </h3>
+              ${item.bonus ? '<span class="shrink-0 px-2 py-0.5 rounded-full bg-flamingo/15 text-flamingo font-bold text-[10px] uppercase tracking-wider">Extra</span>' : ''}
+            </div>
+
+            <div class="english-translation ${hideEnglish ? 'blur-sm select-none hover:blur-none transition cursor-pointer' : ''} text-sm font-bold text-flamingo">
+              <i class="fa-solid fa-language mr-1 opacity-75"></i>
+              ${item.english}
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-softpink space-y-2">
+            <p class="text-xs sm:text-sm text-eerie/80 font-semibold italic leading-relaxed">
+              «${item.example}»
+            </p>
+            <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-softpink text-eerie/70">
+              ${item.category}
+            </span>
+          </div>
+        `;
+        vocabGrid.appendChild(card);
+      });
+    }
+
+    vocabSearch.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderVocabCards();
+    });
+
+    toggleEnglishBtn.addEventListener('click', () => {
+      hideEnglish = !hideEnglish;
+      toggleEnglishIcon.className = hideEnglish ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash';
+      toggleEnglishLabel.textContent = hideEnglish ? 'Mostrar inglés' : 'Ocultar inglés (Modo práctica)';
+      renderVocabCards();
+    });
+
+    // =========================================================================
+    // 7. INITIALIZE ON LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderQuestions();
+      updateSlideDisplay();
+      renderAllSlidesView();
+      renderCategoryFilters();
+      renderVocabCards();
+    });
+  </script>
+</body>
+</html>
